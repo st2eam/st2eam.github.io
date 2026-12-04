@@ -87,7 +87,7 @@
 ```
 st2eam.github.io/
 ├── .github/workflows/
-│   └── deploy.yml               # CI/CD：push master → build → deploy Pages
+│   └── deploy.yml               # CI/CD：push main → build → deploy Pages
 ├── scripts/
 │   ├── compress-photos.cjs      # 图片压缩（sharp，增量跳过已有缩略图）
 │   └── sync-photos.cjs          # 照片配置同步（EXIF + 标签推测 + 增量合并）
@@ -273,7 +273,7 @@ npm run build
 ### CI/CD 流程
 
 ```
-push master / workflow_dispatch
+push main / workflow_dispatch
     └── GitHub Actions (ubuntu-latest, Node 20)
         ├── npm install --registry=https://registry.npmjs.org
         ├── npm run build
