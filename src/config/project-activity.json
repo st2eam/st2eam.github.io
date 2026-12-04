@@ -1,0 +1,46 @@
+{
+  "syncedAt": "2026-12-04T07:39:15.298Z",
+  "windowDays": 90,
+  "byProject": {
+    "portfolio": {
+      "commits": 16,
+      "lastCommitAt": "2026-12-04T07:18:45Z"
+    },
+    "tutorial": {
+      "commits": 33,
+      "lastCommitAt": "2026-12-04T05:51:42Z"
+    },
+    "beyond-the-calendar": {
+      "commits": 22,
+      "lastCommitAt": "2026-12-04T07:23:54Z"
+    },
+    "tts-tool": {
+      "commits": 3,
+      "lastCommitAt": "2026-09-18T21:29:42Z"
+    },
+    "image-upscaler": {
+      "commits": 0,
+      "lastCommitAt": null
+    },
+    "notes": {
+      "commits": 136,
+      "lastCommitAt": "2026-12-04T06:32:59Z"
+    },
+    "boardgames": {
+      "commits": 41,
+      "lastCommitAt": "2026-09-28T04:42:11Z"
+    },
+    "crypto": {
+      "commits": 0,
+      "lastCommitAt": null
+    },
+    "prompts": {
+      "commits": 43,
+      "lastCommitAt": "2026-12-04T06:28:55Z"
+    },
+    "tarot": {
+      "commits": 1,
+      "lastCommitAt": "2026-09-18T19:59:10Z"
+    }
+  }
+}

@@ -27,6 +27,12 @@ jobs:
 
       - run: npm ci
 
+      - name: Refresh project activity
+        run: npm run projects:sync
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+
       - name: Build
         run: npm run build
 

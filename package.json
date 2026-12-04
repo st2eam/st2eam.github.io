@@ -9,6 +9,7 @@
     "build:docs": "npm run build",
     "clean:docs": "rimraf docs",
     "preview": "vite preview",
+    "projects:sync": "node scripts/sync-project-activity.mjs",
     "photos": "node scripts/compress-photos.cjs && node scripts/sync-photos.cjs",
     "photos:sync": "node scripts/sync-photos.cjs",
     "photos:compress": "node scripts/compress-photos.cjs",
