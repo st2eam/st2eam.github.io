@@ -1,5 +1,6 @@
 import { type Plugin, defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
+import tailwindcss from '@tailwindcss/vite';
 import { copyFileSync, existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath, URL } from 'node:url';
@@ -21,7 +22,7 @@ function spaFallback404(): Plugin {
 }
 
 export default defineConfig({
-  plugins: [react(), spaFallback404()],
+  plugins: [react(), tailwindcss(), spaFallback404()],
   resolve: {
     alias: {
       '@': resolve(__dirname, 'src'),

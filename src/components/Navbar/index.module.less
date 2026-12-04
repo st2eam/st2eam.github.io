@@ -35,9 +35,19 @@
   color: @text !important;
 }
 .navLinks {
-  display: flex;
-  gap: 2px;
   margin-left: auto;
+}
+.navList {
+  width: auto;
+  flex-direction: row;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.navPill {
+  border-radius: 3px;
+  background: fade(@accent, 10%);
 }
 .navLink {
   font-family: @font-body;
@@ -53,10 +63,10 @@
     color: @text !important;
     background: transparent !important;
   }
-  &.active {
+  &[aria-current='page'] {
     color: @text !important;
   }
-  &.active::after {
+  &[aria-current='page']::after {
     content: '';
     position: absolute;
     left: 14px;
@@ -65,10 +75,21 @@
     height: 2px;
     background: @accent;
   }
+  &:focus-visible {
+    outline: 2px solid @pine;
+    outline-offset: -3px;
+  }
 }
-.drawerRoot :global(.MuiDrawer-paper) {
+.drawerBackdrop {
+  z-index: 1299;
+  border: 0;
+}
+.drawerPanel {
+  z-index: 1300;
   width: min(320px, 86vw);
+  overflow-y: auto;
   background: @bg;
+  border-radius: 0;
   border-left: none;
   box-shadow: -20px 0 60px rgba(0, 0, 0, 0.12);
 }

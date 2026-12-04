@@ -12,12 +12,15 @@ import Select from '@mui/material/Select';
 import MenuItem from '@mui/material/MenuItem';
 import Tooltip from '@mui/material/Tooltip';
 import ClickAwayListener from '@mui/material/ClickAwayListener';
+import { useReducedMotion } from 'motion/react';
 import ViewQuilt from '@mui/icons-material/ViewQuilt';
 import Timeline from '@mui/icons-material/Timeline';
 import ArrowForward from '@mui/icons-material/ArrowForward';
 import MasonryGallery from '@/components/MasonryGallery';
 import TimelineGallery from '@/components/TimelineGallery';
 import ScrollReveal from '@/components/ScrollReveal';
+import { Button as MotionButton } from '@/components/motion/button/base';
+import { TextReveal } from '@/components/motion/text-reveal';
 import { photos as realPhotos, contentTags, locationTags } from '@/config/photos';
 import { quotes } from '@/config/quotes';
 import { sortPhotosByDateDesc } from '@/utils/sortPhotosByDate';
@@ -42,6 +45,7 @@ const Home: React.FC = () => {
   const [selectedLocation, setSelectedLocation] = useState('全部');
   const [viewMode, setViewMode] = useState<ViewMode>('masonry');
   const [quoteExplanationOpen, setQuoteExplanationOpen] = useState(false);
+  const reduceMotion = useReducedMotion();
   const photos = useMemo(() => sortPhotosByDateDesc(realPhotos), []);
   const filteredPhotos = photos.filter(photo => {
     if (selectedCategory !== '全部' && !photo.tags?.includes(selectedCategory)) return false;
@@ -53,8 +57,12 @@ const Home: React.FC = () => {
       return false;
     return true;
   });
-  const scrollToGallery = () =>
-    document.getElementById('gallery')?.scrollIntoView({ behavior: 'smooth' });
+  const scrollToGallery = () => {
+    document.getElementById('gallery-title')?.focus({ preventScroll: true });
+    document.getElementById('gallery')?.scrollIntoView({
+      behavior: reduceMotion ? 'instant' : 'smooth',
+    });
+  };
 
   return (
     <Box className={styles.homePage}>
@@ -62,19 +70,30 @@ const Home: React.FC = () => {
         <Container maxWidth="xl" className={styles.heroInner}>
           <Box className={styles.heroBody}>
             <Box className={styles.heroCopy}>
-              <Typography id="hero-title" component="h1" className={styles.heroTitle}>
-                雨涧听溪，
-                <br />
-                <em>山野春行</em>
-              </Typography>
-              <Button
+              <h1 id="hero-title" aria-label="雨涧听溪，山野春行" className={styles.heroTitle}>
+                <span>雨涧听溪，</span>
+                {reduceMotion ? (
+                  <em>山野春行</em>
+                ) : (
+                  <TextReveal
+                    as="em"
+                    text="山野春行"
+                    split="char"
+                    stagger={0.035}
+                    blur={2}
+                    yOffset={8}
+                  />
+                )}
+              </h1>
+              <MotionButton
+                type="button"
                 onClick={scrollToGallery}
                 className={styles.heroCta}
-                variant="outlined"
-                endIcon={<ArrowForward />}
+                variant="outline"
               >
                 进入作品集
-              </Button>
+                <ArrowForward aria-hidden="true" fontSize="small" />
+              </MotionButton>
             </Box>
             {heroQuote && (
               <figure className={styles.heroQuote} aria-label="句子摘抄">
@@ -153,9 +172,9 @@ const Home: React.FC = () => {
         <Container maxWidth="xl">
           <ScrollReveal>
             <Box className={styles.galleryHeader}>
-              <Typography id="gallery-title" component="h2" className={styles.galleryTitle}>
+              <h2 id="gallery-title" tabIndex={-1} className={styles.galleryTitle}>
                 作品选集
-              </Typography>
+              </h2>
               <ToggleButtonGroup
                 value={viewMode}
                 exclusive

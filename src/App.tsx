@@ -1,5 +1,5 @@
 import React, { Suspense, lazy } from 'react';
-import { Routes, Route, useLocation } from 'react-router-dom';
+import { Routes, Route } from 'react-router-dom';
 import Box from '@mui/material/Box';
 import CircularProgress from '@mui/material/CircularProgress';
 import Navbar from '@/components/Navbar';
@@ -8,7 +8,6 @@ import PageTransition from '@/components/PageTransition';
 import '@/styles/App.less';
 
 const Home = lazy(() => import('@/pages/Home'));
-const Notes = lazy(() => import('@/pages/Notes'));
 const About = lazy(() => import('@/pages/About'));
 const Projects = lazy(() => import('@/pages/Projects'));
 const NotFound = lazy(() => import('@/pages/NotFound'));
@@ -27,10 +26,8 @@ const routeFallback = (
 );
 
 const App: React.FC = () => {
-  const isNotePage = useLocation().pathname === '/note';
-
   return (
-    <Box className={isNotePage ? 'app app-note' : 'app'}>
+    <Box className="app">
       <Navbar />
       <Box component="main" className="main-content">
         <PageTransition>
@@ -38,14 +35,13 @@ const App: React.FC = () => {
             <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/projects" element={<Projects />} />
-              <Route path="/note" element={<Notes />} />
               <Route path="/about" element={<About />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </Suspense>
         </PageTransition>
       </Box>
-      {!isNotePage && <Footer />}
+      <Footer />
     </Box>
   );
 };

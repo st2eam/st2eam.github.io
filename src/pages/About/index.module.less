@@ -50,15 +50,72 @@
   display: flex;
   gap: 8px;
 }
-.socialBtn {
-  width: 42px !important;
-  height: 42px !important;
-  color: @text-secondary !important;
+.contact {
+  min-width: 200px;
+  padding: 12px 16px;
+  background: @surface-solid;
+  text-align: center;
+}
+.contactTitle {
+  margin: 0 0 8px;
+  color: @text;
+  font-size: 14px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.contactActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.contactAction {
+  min-height: 36px;
+  min-width: 88px;
+  padding-inline: 12px;
   border: 1px solid @border;
-  &:hover {
-    color: @accent-dark !important;
+  text-decoration: none;
+  cursor: pointer;
+  &:focus-visible {
+    outline: 2px solid @pine;
+    outline-offset: 2px;
+  }
+}
+.copyStatus {
+  display: block;
+  color: @text-secondary;
+  font-size: 12px;
+  &:not(:empty) {
+    margin-top: 6px;
+  }
+}
+.socialRow .socialBtn {
+  width: 42px;
+  height: 42px;
+  color: @text-secondary;
+  border: 1px solid @border;
+  transition:
+    color 160ms ease,
+    background-color 160ms ease,
+    border-color 160ms ease,
+    transform 160ms @ease-out-quart;
+
+  &:is(:hover, :focus-visible, [aria-expanded='true']) {
+    color: @accent-dark;
     border-color: @accent;
-    background: fade(@accent, 7%);
+    background-color: fade(@accent, 12%);
+  }
+  &:focus-visible {
+    outline: 2px solid @pine;
+    outline-offset: 2px;
+  }
+  &:active {
+    background-color: fade(@accent, 20%);
+
+    @media (prefers-reduced-motion: no-preference) {
+      transform: scale(0.94);
+    }
   }
 }
 .statsGrid {

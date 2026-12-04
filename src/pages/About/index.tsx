@@ -1,4 +1,4 @@
-import React, { useState, useCallback } from 'react';
+import React, { useState } from 'react';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 import Box from '@mui/material/Box';
@@ -12,15 +12,20 @@ import ListItemIcon from '@mui/material/ListItemIcon';
 import ListItemText from '@mui/material/ListItemText';
 import Divider from '@mui/material/Divider';
 import IconButton from '@mui/material/IconButton';
+import Popover from '@mui/material/Popover';
+import IconBrandGithub from '@tabler/icons-react/icons/IconBrandGithub';
+import IconDice5 from '@tabler/icons-react/icons/IconDice5';
+import IconMail from '@tabler/icons-react/icons/IconMail';
+import { useReducedMotion } from 'motion/react';
 import PhotoCamera from '@mui/icons-material/PhotoCamera';
-import Email from '@mui/icons-material/Email';
-import GitHub from '@mui/icons-material/GitHub';
 import Camera from '@mui/icons-material/Camera';
 import Palette from '@mui/icons-material/Palette';
 import Code from '@mui/icons-material/Code';
 import CameraAlt from '@mui/icons-material/CameraAlt';
 import ScrollReveal from '@/components/ScrollReveal';
-import Dice3D from '@/components/Dice3D';
+import { AnimatedNumber } from '@/components/motion/animated-number';
+import { ActionSwapBlurButton } from '@/components/motion/action-swap-blur';
+import { ButtonLink } from '@/components/motion/button/base';
 import { photos as realPhotos } from '@/config/photos';
 import styles from './index.module.less';
 
@@ -39,21 +44,72 @@ const equipment = [
   'Adobe Photoshop',
 ];
 
-const photoCount = realPhotos.length || 28;
-const uniqueCameras = new Set(realPhotos.map(p => p.exif?.model).filter(Boolean)).size || 2;
-const uniqueLenses = new Set(realPhotos.map(p => p.exif?.lens).filter(Boolean)).size || 3;
+const email = '379403404@qq.com';
+const socialButtonProps = { className: styles.socialBtn, disableRipple: true };
+const socialIconProps = { size: 22, stroke: 1.7, 'aria-hidden': true };
+const socialLinks = [
+  {
+    id: 'github',
+    label: 'GitHub',
+    title: 'GitHub · @st2eam',
+    href: 'https://github.com/st2eam',
+    action: '打开 GitHub',
+    Icon: IconBrandGithub,
+  },
+  {
+    id: 'boardgames',
+    label: 'The Game Shelf 桌游站',
+    title: 'The Game Shelf',
+    href: 'https://st2eam.github.io/boardgames/zh/',
+    action: '打开桌游站',
+    Icon: IconDice5,
+  },
+  {
+    id: 'email',
+    label: '邮箱',
+    title: email,
+    href: `mailto:${email}`,
+    action: '发送邮件',
+    Icon: IconMail,
+  },
+] as const;
+const copyLabels = [
+  { id: 'ready', label: '复制邮箱' },
+  { id: 'copying', label: '复制中…' },
+  { id: 'copied', label: '已复制' },
+  { id: 'failed', label: '重试复制' },
+];
+
+const photoCount = realPhotos.length;
+const uniqueCameras = new Set(realPhotos.map(p => p.exif?.model).filter(Boolean)).size;
+const uniqueLenses = new Set(realPhotos.map(p => p.exif?.lens).filter(Boolean)).size;
 
 const stats = [
-  { label: 'Photos', value: photoCount, suffix: '+' },
+  { label: 'Photos', value: photoCount, suffix: '' },
   { label: 'Cameras', value: uniqueCameras, suffix: '' },
   { label: 'Lenses', value: uniqueLenses, suffix: '' },
   { label: 'Years', value: 5, suffix: '+' },
 ];
 
 const About: React.FC = () => {
-  const [diceRolling, setDiceRolling] = useState(false);
-  const startRoll = useCallback(() => setDiceRolling(true), []);
-  const stopRoll = useCallback(() => setDiceRolling(false), []);
+  const [{ entry, anchor }, setSocialPopover] = useState<{
+    entry: (typeof socialLinks)[number];
+    anchor: HTMLButtonElement | null;
+  }>({ entry: socialLinks[0], anchor: null });
+  const [copyStatus, setCopyStatus] = useState('ready');
+  const reduceMotion = useReducedMotion();
+  const isEmail = entry.id === 'email';
+
+  const copyEmail = async () => {
+    if (copyStatus === 'copying') return;
+    setCopyStatus('copying');
+    try {
+      await navigator.clipboard.writeText(email);
+      setCopyStatus('copied');
+    } catch {
+      setCopyStatus('failed');
+    }
+  };
 
   return (
     <Box className={styles.aboutPage}>
@@ -73,36 +129,77 @@ const About: React.FC = () => {
               </Typography>
               <Typography className={styles.slogan}>雨涧听溪，山野春行</Typography>
               <Box className={styles.socialRow}>
-                <IconButton
-                  href="https://github.com/st2eam"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={styles.socialBtn}
-                  aria-label="GitHub"
-                >
-                  <GitHub />
-                </IconButton>
-                <IconButton
-                  href="https://st2eam.github.io/boardgames/zh/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`${styles.socialBtn} ${styles.casinoBtn}`}
-                  aria-label="The Game Shelf 桌游站"
-                  onMouseEnter={startRoll}
-                  onMouseLeave={stopRoll}
-                  onFocus={startRoll}
-                  onBlur={stopRoll}
-                >
-                  <Dice3D rolling={diceRolling} />
-                </IconButton>
-                <IconButton
-                  href="mailto:379403404@qq.com"
-                  className={styles.socialBtn}
-                  aria-label="Email"
-                >
-                  <Email />
-                </IconButton>
+                {socialLinks.map(link => {
+                  const expanded = Boolean(anchor) && entry.id === link.id;
+                  return (
+                    <IconButton
+                      key={link.id}
+                      {...socialButtonProps}
+                      aria-label={link.label}
+                      aria-haspopup="dialog"
+                      aria-expanded={expanded}
+                      aria-controls={expanded ? 'about-social-popover' : undefined}
+                      onClick={event => {
+                        setSocialPopover({ entry: link, anchor: event.currentTarget });
+                        if (link.id === 'email' && copyStatus !== 'copying') setCopyStatus('ready');
+                      }}
+                    >
+                      <link.Icon {...socialIconProps} />
+                    </IconButton>
+                  );
+                })}
               </Box>
+              <Popover
+                open={Boolean(anchor)}
+                anchorEl={anchor}
+                onClose={() => setSocialPopover(current => ({ ...current, anchor: null }))}
+                anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}
+                transformOrigin={{ vertical: 'top', horizontal: 'center' }}
+                transitionDuration={reduceMotion ? 0 : 'auto'}
+                slotProps={{
+                  paper: {
+                    id: 'about-social-popover',
+                    role: 'dialog',
+                    'aria-modal': true,
+                    'aria-label': entry.label,
+                    sx: { mt: 1, borderRadius: '4px' },
+                  },
+                }}
+              >
+                <Box className={styles.contact}>
+                  <p className={styles.contactTitle}>{entry.title}</p>
+                  <Box className={styles.contactActions}>
+                    <ButtonLink
+                      href={entry.href}
+                      target={isEmail ? undefined : '_blank'}
+                      rel={isEmail ? undefined : 'noopener noreferrer'}
+                      size="sm"
+                      variant="outline"
+                      className={styles.contactAction}
+                    >
+                      {entry.action}
+                    </ButtonLink>
+                    {isEmail && (
+                      <ActionSwapBlurButton
+                        items={copyLabels}
+                        value={copyStatus}
+                        cycle={false}
+                        size="sm"
+                        variant="outline"
+                        aria-disabled={copyStatus === 'copying'}
+                        className={styles.contactAction}
+                        onClick={copyEmail}
+                      />
+                    )}
+                  </Box>
+                  {isEmail && (
+                    <span role="status" className={styles.copyStatus}>
+                      {copyStatus === 'copied' && '邮箱地址已复制。'}
+                      {copyStatus === 'failed' && '无法复制，请手动选择上方邮箱地址。'}
+                    </span>
+                  )}
+                </Box>
+              </Popover>
             </Box>
           </ScrollReveal>
 
@@ -115,7 +212,16 @@ const About: React.FC = () => {
                   style={{ transitionDelay: `${i * 60}ms` }}
                 >
                   <Typography className={styles.statValue}>
-                    {s.value}
+                    {reduceMotion || s.label === 'Years' ? (
+                      s.value
+                    ) : (
+                      <>
+                        <span className="sr-only">{s.value}</span>
+                        <span aria-hidden="true">
+                          <AnimatedNumber value={s.value} duration={0.6} />
+                        </span>
+                      </>
+                    )}
                     <span className={styles.statSuffix}>{s.suffix}</span>
                   </Typography>
                   <Typography className={styles.statLabel}>{s.label}</Typography>
@@ -138,7 +244,7 @@ const About: React.FC = () => {
                     关于我
                   </Typography>
                   <Typography className={styles.bodyText}>
-                    你好，我是 ST2EAM。
+                    你好，我是 Stream。
                     背着相机穿行山野是我的日常：在雨后山涧等溪声漫过石滩，在春日田埂任风擦过镜头。
                     我从不把摄影当作刻意的创作，它更像行走路上，与光影偶然相撞的细碎惊喜。
                   </Typography>

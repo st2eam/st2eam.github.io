@@ -4,7 +4,6 @@ import Toolbar from '@mui/material/Toolbar';
 import Typography from '@mui/material/Typography';
 import Button from '@mui/material/Button';
 import IconButton from '@mui/material/IconButton';
-import Drawer from '@mui/material/Drawer';
 import List from '@mui/material/List';
 import ListItem from '@mui/material/ListItem';
 import ListItemText from '@mui/material/ListItemText';
@@ -13,13 +12,14 @@ import useMediaQuery from '@mui/material/useMediaQuery';
 import { useTheme } from '@mui/material/styles';
 import MenuIcon from '@mui/icons-material/Menu';
 import CloseIcon from '@mui/icons-material/Close';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, NavLink, useLocation } from 'react-router-dom';
+import { Drawer } from '@/components/motion/drawer';
+import { SharedLayoutBg } from '@/components/motion/shared-layout-bg';
 import styles from './index.module.less';
 
 const navItems = [
   { name: '作品', path: '/' },
   { name: '项目', path: '/projects' },
-  { name: '笔记', path: '/note' },
   { name: '关于', path: '/about' },
 ];
 
@@ -36,7 +36,11 @@ const Navbar: React.FC = () => {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const handleDrawerToggle = useCallback(() => setMobileOpen(prev => !prev), []);
+  const closeDrawer = useCallback(() => setMobileOpen(false), []);
+
+  useEffect(() => {
+    closeDrawer();
+  }, [location.key, isMobile, closeDrawer]);
 
   return (
     <>
@@ -47,64 +51,71 @@ const Navbar: React.FC = () => {
         sx={{ backgroundColor: 'transparent', backgroundImage: 'none' }}
       >
         <Toolbar className={styles.toolbar}>
-          <Typography variant="h6" component={Link} to="/" className={styles.logo}>
+          <Link to="/" className={styles.logo}>
             ST2EAM
-          </Typography>
+          </Link>
 
           {isMobile ? (
             <IconButton
-              onClick={handleDrawerToggle}
+              onClick={() => setMobileOpen(true)}
               className={styles.menuBtn}
               aria-label="打开菜单"
+              aria-haspopup="dialog"
+              aria-expanded={mobileOpen}
             >
               <MenuIcon />
             </IconButton>
           ) : (
-            <Box className={styles.navLinks}>
-              {navItems.map(item => (
-                <Button
-                  key={item.name}
-                  component={Link}
-                  to={item.path}
-                  className={`${styles.navLink} ${location.pathname === item.path ? styles.active : ''}`}
-                  aria-current={location.pathname === item.path ? 'page' : undefined}
-                  disableRipple
-                >
-                  {item.name}
-                </Button>
-              ))}
+            <Box component="nav" aria-label="主导航" className={styles.navLinks}>
+              <SharedLayoutBg
+                as="ul"
+                className={styles.navList}
+                inset={0}
+                pillClassName={styles.navPill}
+              >
+                {navItems.map(item => (
+                  <li key={item.path}>
+                    <Button
+                      component={NavLink}
+                      to={item.path}
+                      end
+                      className={styles.navLink}
+                      disableRipple
+                    >
+                      {item.name}
+                    </Button>
+                  </li>
+                ))}
+              </SharedLayoutBg>
             </Box>
           )}
         </Toolbar>
       </AppBar>
 
       <Drawer
-        variant="temporary"
-        anchor="right"
-        open={mobileOpen}
-        onClose={handleDrawerToggle}
-        className={styles.drawerRoot}
+        open={isMobile && mobileOpen}
+        onOpenChange={setMobileOpen}
+        ariaLabel="主导航菜单"
+        labels={{ close: '关闭菜单' }}
+        className={styles.drawerPanel}
+        backdropClassName={styles.drawerBackdrop}
       >
         <Box className={styles.mobileDrawer}>
           <Box className={styles.drawerHeader}>
             <Typography variant="h6" className={styles.drawerLogo}>
               ST2EAM
             </Typography>
-            <IconButton
-              onClick={handleDrawerToggle}
-              className={styles.closeBtn}
-              aria-label="关闭菜单"
-            >
+            <IconButton onClick={closeDrawer} className={styles.closeBtn} aria-label="关闭菜单">
               <CloseIcon />
             </IconButton>
           </Box>
-          <List className={styles.drawerList}>
+          <List component="nav" aria-label="主导航" className={styles.drawerList}>
             {navItems.map(item => (
               <ListItem
                 key={item.name}
                 component={Link}
                 to={item.path}
-                onClick={handleDrawerToggle}
+                onClick={closeDrawer}
                 className={`${styles.drawerItem} ${location.pathname === item.path ? styles.active : ''}`}
                 aria-current={location.pathname === item.path ? 'page' : undefined}
               >

@@ -12,7 +12,7 @@
 - 增量同步脚本，照片丢进目录即可管理
 - 页面切换过渡动画（淡入淡出 + 滚动复位）
 - 点击火花、文字旋转、模糊渐入等交互动效
-- 技术笔记（集成外部笔记站点）
+- 项目展示与技术标签筛选
 - 个人介绍与联系方式
 - 响应式设计，适配移动端
 
@@ -54,7 +54,7 @@
 │              ├── PageTransition                              │
 │              │   └── Routes                                  │
 │              │       ├── /        → Home (画廊)              │
-│              │       ├── /note    → Notes (iframe 嵌入)      │
+│              │       ├── /projects → Projects (项目展示)    │
 │              │       └── /about   → About (个人介绍)         │
 │              └── Footer                                      │
 │                                                             │
@@ -120,9 +120,8 @@ st2eam.github.io/
 │   │       └── LogoLoop/        # Logo 轮播
 │   ├── pages/
 │   │   ├── Home/                # 首页：Hero + 分类筛选 + 瀑布流/时间轴切换
-│   │   ├── Notes/               # 技术笔记：iframe 嵌入外部笔记站
 │   │   ├── About/               # 关于：技能/器材/理念 + Grid v2 布局
-│   │   └── Projects/            # 项目展示（已实现，未挂载路由）
+│   │   └── Projects/            # 项目展示
 │   ├── styles/
 │   │   ├── global.less          # 设计系统：色板/阴影/圆角/字体/响应式断点/Glass Mixin
 │   │   └── App.less             # 布局样式
@@ -159,7 +158,7 @@ index.tsx
                 │           │       ├── ScrollReveal (每个日期分组)
                 │           │       ├── TimelineImage (React.memo)
                 │           │       └── PhotoLightbox
-                │           ├── /note → Notes (iframe)
+                │           ├── /projects → Projects (项目展示)
                 │           └── /about → About
                 │               ├── Grid (MUI v9, size prop)
                 │               └── ScrollReveal (各内容区块)
@@ -255,9 +254,8 @@ MUI 组件和图标使用公开的组件路径按需导入（如 `@mui/material/
 | 路径 | 页面 | 导航显示 | 说明 |
 |------|------|----------|------|
 | `/` | Home | 作品 | 画廊主页，瀑布流/时间轴切换 |
-| `/note` | Notes | 笔记 | iframe 嵌入 `st2eam.github.io/notes/Web/` |
+| `/projects` | Projects | 项目 | 项目展示、技术标签筛选与在线预览 |
 | `/about` | About | 关于 | 个人介绍、技能、器材 |
-| — | Projects | 未挂载 | 已实现但未注册路由和导航 |
 
 ## 构建与部署
 

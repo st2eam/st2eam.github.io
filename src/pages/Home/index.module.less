@@ -56,7 +56,6 @@
   grid-template-columns: minmax(0, 1.3fr) minmax(300px, 0.85fr);
   align-items: end;
   gap: clamp(56px, 8vw, 136px);
-  animation: heroReveal 0.9s @ease-out-expo both;
 }
 .heroCopy {
   align-self: center;
@@ -64,7 +63,7 @@
   padding: 24px 0;
 }
 .heroTitle {
-  margin-bottom: 26px;
+  margin: 0 0 26px;
   color: @surface-solid;
   font-family: @font-display;
   font-size: clamp(3.5rem, 7vw, 6rem);
@@ -73,7 +72,9 @@
   letter-spacing: -0.025em;
   text-wrap: balance;
 }
-.heroTitle em {
+.heroTitle > span,
+.heroTitle > em {
+  display: block;
   font-style: normal;
 }
 .heroCta {
@@ -211,8 +212,10 @@
   padding-bottom: 20px;
 }
 .galleryTitle {
+  margin: 0;
   font-family: @font-display;
   font-size: clamp(2rem, 3vw, 3rem);
+  font-weight: 500;
   color: @text;
 }
 .viewToggle {
@@ -295,16 +298,6 @@
   color: @accent-dark;
   margin-top: 12px;
   text-transform: none;
-}
-@keyframes heroReveal {
-  from {
-    opacity: 0.65;
-    transform: translateY(18px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
 }
 @media @tablet {
   .heroInner {

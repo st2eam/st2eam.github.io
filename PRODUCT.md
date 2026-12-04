@@ -12,7 +12,7 @@ React + TypeScript + MUI + Less, deployed as a Vite build to GitHub Pages.
 
 ## Users
 
-Visitors discovering and browsing ST2EAM's photography on desktop or mobile, with secondary audiences interested in the maker's notes, projects, and contact details.
+Visitors discovering and browsing ST2EAM's photography on desktop or mobile, with secondary audiences interested in the maker's projects and contact details.
 
 ## Product Purpose
 
@@ -24,9 +24,9 @@ The archive is authored from the photographer's own travel, nature, and human-do
 
 ## Operating Context
 
-The site is a static GitHub Pages experience. Thumbnails are kept in this repository, originals remain in the `st2eam/discover` repository, and the Notes page embeds the existing external notes site.
+The site is a static GitHub Pages experience. Thumbnails are kept in this repository, and originals remain in the `st2eam/discover` repository.
 
-The public information architecture is fixed as `作品 /` (the archive), `项目 /projects`, `笔记 /note`, and `关于 /about`. The Projects and Notes sections are intentionally secondary to the photographic archive.
+The public information architecture is `作品 /` (the archive), `项目 /projects`, and `关于 /about`. Projects is secondary to the photographic archive.
 
 ## Capabilities and Constraints
 
@@ -34,8 +34,7 @@ The public information architecture is fixed as `作品 /` (the archive), `项�
 - Filter by content tags and province/city, then open a full-screen viewer with optional original-image loading, EXIF, keyboard navigation, and touch swipes.
 - Randomly select a real photograph tagged `风光` and a quotation on each page load; keep both fixed during the current browse and prioritize the image fetch for the first paint.
 - On mobile, browse categories in a horizontal strip and choose a location from a compact selector; an empty result state always provides a clear reset action.
-- Read the external Notes site inside a titled iframe, with a visible direct-link fallback when embedding is unavailable.
-- Keep the existing `PhotoConfig` shape, photo sync scripts, remote originals, and external Notes URL compatible.
+- Keep the existing `PhotoConfig` shape, photo sync scripts, and remote originals compatible.
 - Keep project information factual and do not invent testimonials, metrics, or experiences.
 
 ## Brand Commitments
@@ -45,7 +44,7 @@ The identity is `ST2EAM`. Existing language and assets include “雨涧听溪�
 ## Evidence on Hand
 
 - 58 configured photographs with local thumbnails and real EXIF/location data in `src/config/photos.ts`.
-- Public routes for works (`/`), projects (`/projects`), notes (`/note`), and about (`/about`), with the same order in the primary and footer navigation.
+- Public routes for works (`/`), projects (`/projects`), and about (`/about`), with the same order in the primary and footer navigation.
 - Existing GitHub, email, board-game site, and notes links in the repository.
 
 ## Product Principles
