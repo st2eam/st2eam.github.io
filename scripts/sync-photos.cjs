@@ -412,6 +412,7 @@ function serializeLocation(loc) {
 }
 
 function serializeExif(exif) {
+  // Publish capture details only; GPS is used transiently for place labels.
   const parts = [];
   if (exif.make) parts.push(`make: '${exif.make}'`);
   if (exif.model) parts.push(`model: '${exif.model}'`);
@@ -421,8 +422,6 @@ function serializeExif(exif) {
   if (exif.shutterSpeed) parts.push(`shutterSpeed: '${exif.shutterSpeed}'`);
   if (exif.iso) parts.push(`iso: ${exif.iso}`);
   if (exif.date) parts.push(`date: '${exif.date}'`);
-  if (exif.latitude) parts.push(`latitude: ${exif.latitude}`);
-  if (exif.longitude) parts.push(`longitude: ${exif.longitude}`);
   return `{ ${parts.join(', ')} }`;
 }
 
@@ -538,8 +537,6 @@ export interface ExifData {
   shutterSpeed?: string;
   iso?: number;
   date?: string;
-  latitude?: number;
-  longitude?: number;
 }
 
 export interface LocationData {
