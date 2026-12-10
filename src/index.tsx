@@ -11,20 +11,35 @@ const theme = createTheme({
   palette: {
     mode: 'light',
     primary: {
-      main: '#171717',
-      contrastText: '#fafafa',
+      main: '#475b52',
+      dark: '#3a4c44',
+      contrastText: '#faf9f5',
     },
     secondary: {
-      main: '#636363',
+      main: '#d9e2da',
+      dark: '#748579',
+      contrastText: '#2d3531',
     },
     background: {
-      default: '#fcfcfc',
-      paper: '#ffffff',
+      default: '#f1f2ee',
+      paper: '#faf9f5',
     },
     text: {
-      primary: '#0b0b0b',
-      secondary: '#636363',
+      primary: '#2d3531',
+      secondary: '#535f58',
     },
+    divider: '#d4dbd3',
+    action: {
+      active: '#535f58',
+      hover: '#e8ebe4',
+      selected: '#d9e2da',
+      focus: '#d9e2da',
+      disabled: 'rgba(45, 53, 49, 0.38)',
+      disabledBackground: 'rgba(45, 53, 49, 0.12)',
+    },
+    success: { main: '#466352', light: '#e5ebe4', contrastText: '#faf9f5' },
+    warning: { main: '#6e593f', light: '#eee5d8', contrastText: '#faf9f5' },
+    error: { main: '#7b5557', light: '#efe3e3', contrastText: '#faf9f5' },
   },
   typography: {
     fontFamily: '"DM Sans", "PingFang SC", "Microsoft YaHei", sans-serif',
@@ -57,7 +72,7 @@ const theme = createTheme({
       defaultProps: { disableRipple: true },
       styleOverrides: {
         root: {
-          '&.Mui-focusVisible': { outline: '2px solid #636363', outlineOffset: '3px' },
+          '&.Mui-focusVisible': { outline: '2px solid #475b52', outlineOffset: '3px' },
         },
       },
     },

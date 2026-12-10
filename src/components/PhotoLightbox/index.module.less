@@ -1,10 +1,7 @@
 @import '@/styles/tokens.less';
 
-@viewer-text: #fafafa;
-@viewer-secondary: #d4d4d4;
-
 .backdrop.backdrop {
-  background: rgba(0, 0, 0, 0.9);
+  background: fade(@bg-hero, 90%);
 }
 
 .dialogPaper.dialogPaper {
@@ -15,7 +12,7 @@
   height: 100dvh;
   max-height: none;
   background: transparent;
-  color: @viewer-text;
+  color: @text-inverse;
   border-radius: 0;
   box-shadow: none;
   margin: 0;
@@ -32,7 +29,7 @@
 
 .position {
   font: 400 13px/1.5 @font-mono;
-  color: @viewer-secondary;
+  color: @text-inverse-secondary;
   font-variant-numeric: tabular-nums;
 }
 
@@ -48,9 +45,9 @@
   display: inline-flex;
   justify-content: center;
   align-items: center;
-  color: @viewer-text;
-  background-color: #ffffff1a;
-  border: 1px solid #ffffff66;
+  color: @text-inverse;
+  background-color: @primary;
+  border: 1px solid fade(@text-inverse-secondary, 70%);
   border-radius: @radius-full;
   min-height: @target;
   transition:
@@ -62,12 +59,13 @@
     height: 20px;
   }
   &:hover:not([aria-disabled='true']) {
-    background-color: #ffffff33;
+    background-color: @primary-hover;
   }
   &:focus-visible,
   &:global(.Mui-focusVisible) {
-    outline: 2px solid #fff;
+    outline: 2px solid @text-inverse;
     outline-offset: 2px;
+    box-shadow: 0 0 0 4px @bg-hero;
   }
   &[aria-disabled='true'] {
     opacity: 0.55;
@@ -86,6 +84,24 @@
   svg {
     width: 16px;
     height: 16px;
+  }
+  &[data-status='loading'],
+  &[data-status='loaded'] {
+    opacity: 1;
+  }
+  &[data-status='loaded'] {
+    color: @success;
+    background-color: @success-surface;
+    border-color: @success;
+  }
+  &[data-status='error'] {
+    color: @error;
+    background-color: @error-surface;
+    border-color: @error;
+    &:hover {
+      color: @text-inverse;
+      background-color: @error;
+    }
   }
 }
 
@@ -149,7 +165,7 @@
   font: 600 18px/1.5 @font-body;
 }
 .context {
-  color: @viewer-secondary;
+  color: @text-inverse-secondary;
   font-size: 12px;
 }
 .context:empty {
@@ -164,7 +180,7 @@
   padding: 0;
   margin: 8px 0 0;
   list-style: none;
-  color: @viewer-secondary;
+  color: @text-inverse-secondary;
   font: 400 12px/1.5 @font-mono;
 
   li {

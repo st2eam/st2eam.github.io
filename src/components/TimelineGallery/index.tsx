@@ -138,7 +138,7 @@ const TimelineImage = React.memo<TimelineImageProps>(({ image, onSelect }) => {
       <Box component="span" className={styles.cardImgWrap} style={wrapStyle}>
         {errored ? (
           <Box component="span" className={styles.cardError}>
-            <Typography variant="caption" color="textSecondary">
+            <Typography variant="caption" color="inherit">
               加载失败
             </Typography>
           </Box>

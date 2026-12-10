@@ -191,7 +191,7 @@ const About: React.FC = () => {
                   )}
                 </Box>
                 {isEmail && (
-                  <span role="status" className={styles.copyStatus}>
+                  <span role="status" className={styles.copyStatus} data-status={copyStatus}>
                     {copyStatus === 'copied' && '邮箱地址已复制。'}
                     {copyStatus === 'failed' && '无法复制，请手动选择上方邮箱地址。'}
                   </span>

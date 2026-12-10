@@ -244,6 +244,7 @@ export default function PhotoLightbox({
                 <button
                   type="button"
                   className={styles.original}
+                  data-status={original.status}
                   onClick={loadOriginal}
                   aria-disabled={originalBusy}
                   aria-live="polite"

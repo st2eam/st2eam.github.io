@@ -15,6 +15,7 @@ body {
   font-size: 15px;
   line-height: 1.65;
   color: @text;
+  caret-color: @primary;
   background: @bg;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -22,7 +23,7 @@ body {
 }
 
 ::selection {
-  background: fade(@accent, 18%);
+  background: @surface-selected;
   color: @text;
 }
 
@@ -33,24 +34,24 @@ body {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: fade(@text-muted, 40%);
+  background: @border-control;
   border-radius: 10px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: fade(@text-muted, 60%);
+  background: @primary;
 }
 
 a {
-  color: @accent-dark;
+  color: @primary;
   text-decoration: none;
   transition: color @duration-state @ease-out-expo;
   &:hover {
-    color: @accent;
+    color: @primary-hover;
   }
 }
 
 :focus-visible {
-  outline: 2px solid @text-secondary;
+  outline: 2px solid @primary;
   outline-offset: 3px;
 }
 

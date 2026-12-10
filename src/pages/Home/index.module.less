@@ -9,7 +9,7 @@
   min-height: clamp(680px, calc(100svh - 72px), 960px);
   overflow: hidden;
   background: @bg-hero;
-  color: @surface-solid;
+  color: @text-inverse;
 }
 .hero::before {
   content: '';
@@ -17,16 +17,11 @@
   z-index: -1;
   inset: 0;
   background:
-    linear-gradient(
-      90deg,
-      fade(@bg-hero, 68%) 0%,
-      fade(@bg-hero, 48%) 44%,
-      fade(@bg-hero, 18%) 72%
-    ),
+    linear-gradient(90deg, fade(@bg-hero, @photo-scrim-opacity) 0% 42%, fade(@bg-hero, 18%) 72%),
     linear-gradient(
       180deg,
-      fade(@bg-hero, 8%) 0%,
-      fade(@bg-hero, 12%) 35%,
+      fade(@bg-hero, 8%) 0% 20%,
+      fade(@bg-hero, @photo-scrim-opacity) var(--hero-caption-scrim-start, 48%),
       fade(@bg-hero, 88%) 100%
     );
 }
@@ -64,7 +59,7 @@
 }
 .heroTitle {
   margin-bottom: 26px;
-  color: @surface-solid;
+  color: @text-inverse;
   font-family: @font-display;
   font-size: clamp(3.5rem, 7vw, 6rem);
   font-weight: 500;
@@ -80,10 +75,10 @@
 .heroCta {
   min-height: 48px;
   padding: 12px 24px !important;
-  border: 1px solid fade(@surface-solid, 65%) !important;
+  border: 1px solid @text-inverse-secondary !important;
   border-radius: @radius-full !important;
-  color: @surface-solid !important;
-  background: transparent !important;
+  color: @text-inverse !important;
+  background: @primary !important;
   font-size: 14px !important;
   font-weight: 500 !important;
   text-transform: none !important;
@@ -92,8 +87,7 @@
     background-color @duration-state @ease-out-expo,
     color @duration-state @ease-out-expo !important;
   &:hover {
-    background: @surface-solid !important;
-    color: @bg-hero !important;
+    background: @primary-hover !important;
   }
 }
 .heroQuote {
@@ -104,7 +98,7 @@
 }
 .quoteText {
   margin: 0;
-  color: @surface-solid;
+  color: @text-inverse;
   font-family: @font-display;
   font-size: clamp(17px, 1.35vw, 20px);
   line-height: 2;
@@ -129,19 +123,19 @@
   text-align: left;
   cursor: help;
   &:hover .quoteHint {
-    color: @surface-solid;
-    border-bottom-color: @surface-solid;
+    color: @text-inverse;
+    border-bottom-color: @text-inverse;
   }
   &:focus-visible {
-    outline: 2px solid @surface-solid;
+    outline: 2px solid @text-inverse;
     outline-offset: 6px;
   }
 }
 .quoteHint {
   display: inline-block;
   margin-left: 12px;
-  border-bottom: 1px dotted fade(@surface-solid, 65%);
-  color: fade(@surface-solid, 85%);
+  border-bottom: 1px dotted @text-inverse-secondary;
+  color: @text-inverse-secondary;
   font-family: @font-body;
   font-size: 11px;
   line-height: 1.8;
@@ -174,7 +168,7 @@
 }
 .quoteAuthor {
   margin-top: 18px;
-  color: fade(@surface-solid, 85%);
+  color: @text-inverse-secondary;
   font-family: @font-display;
   font-size: 14px;
   line-height: 1.8;
@@ -187,7 +181,7 @@
   flex-direction: column;
   align-items: flex-end;
   gap: 4px;
-  color: fade(@surface-solid, 85%);
+  color: @text-inverse-secondary;
   font-family: @font-body;
   font-size: 11px;
   line-height: 1.8;
@@ -195,7 +189,7 @@
   overflow-wrap: anywhere;
 }
 .heroCta:focus-visible {
-  outline: 2px solid @surface-solid;
+  outline: 2px solid @text-inverse;
   outline-offset: 5px;
 }
 .galleryWrap {
@@ -244,10 +238,11 @@
   cursor: pointer;
 
   &:hover {
-    color: @text;
+    color: @primary;
+    background: @surface-selected;
   }
   &[aria-pressed='true'] {
-    color: @surface-solid;
+    color: @text-inverse;
   }
 }
 .viewIndicator {
@@ -313,6 +308,14 @@
   li {
     min-height: @target;
   }
+  & :global(.MuiMenuItem-root.Mui-selected) {
+    color: @primary;
+    background-color: @surface-selected;
+    &:hover,
+    &:global(.Mui-focusVisible) {
+      background-color: @surface-selected;
+    }
+  }
 }
 .emptyState {
   text-align: center;
@@ -331,6 +334,9 @@
   text-transform: none;
 }
 @media @tablet {
+  .hero {
+    --hero-caption-scrim-start: 35%;
+  }
   .heroInner {
     gap: 48px;
     padding: 64px 28px 24px !important;
@@ -354,8 +360,7 @@
   .hero::before {
     background: linear-gradient(
       180deg,
-      fade(@bg-hero, 54%) 0%,
-      fade(@bg-hero, 64%) 40%,
+      fade(@bg-hero, @photo-scrim-opacity) 0% 40%,
       fade(@bg-hero, 92%) 100%
     );
   }

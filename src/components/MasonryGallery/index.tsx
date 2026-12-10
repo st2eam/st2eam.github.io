@@ -68,7 +68,7 @@ const AutoImage = React.memo<AutoImageProps>(({ image, onSelect }) => {
           <Box component="span" className={styles.imgWrap} style={wrapStyle}>
             {errored ? (
               <Box component="span" className={styles.imgError}>
-                <Typography variant="caption" color="textSecondary">
+                <Typography variant="caption" color="inherit">
                   加载失败
                 </Typography>
               </Box>

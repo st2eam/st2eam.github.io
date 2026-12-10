@@ -74,12 +74,23 @@
   padding-inline: 12px;
   border: 1px solid @border-control;
 }
+.contactActions a {
+  color: @primary;
+}
 .copyStatus {
   display: block;
   color: @text-secondary;
   font-size: 12px;
   &:not(:empty) {
     margin-top: 8px;
+  }
+  &[data-status='copied'] {
+    color: @success;
+    background-color: @success-surface;
+  }
+  &[data-status='failed'] {
+    color: @error;
+    background-color: @error-surface;
   }
 }
 .socialBtn {
@@ -89,9 +100,9 @@
   color: @text-secondary !important;
   border: 1px solid @border-control;
   &:is(:hover, [aria-expanded='true']) {
-    color: @accent-dark !important;
-    border-color: @accent;
-    background: fade(@accent, 7%);
+    color: @primary !important;
+    border-color: @primary;
+    background: @surface-selected;
   }
 }
 .statsGrid {
@@ -159,7 +170,7 @@
   margin-bottom: 15px !important;
 }
 .inlineLink {
-  color: @accent-dark;
+  color: @primary;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -187,7 +198,7 @@
 .barTrack {
   display: block;
   height: 4px;
-  background: fade(@text, 10%);
+  background: @surface-selected;
   margin-top: 8px;
 }
 .barFill {

@@ -30,7 +30,7 @@
   padding: 9px 12px;
   border-radius: @radius-full;
   background: @primary;
-  color: @surface-solid;
+  color: @text-inverse;
   font-family: @font-mono;
   font-size: 11px;
   letter-spacing: 1.8px;
@@ -60,15 +60,15 @@
   padding: 0 18px !important;
   border-radius: @radius-full !important;
   background: @primary !important;
-  color: @surface-solid !important;
+  color: @text-inverse !important;
   font-size: 14px !important;
   font-weight: 600 !important;
   text-transform: none !important;
   &:hover {
-    background: #333 !important;
+    background: @primary-hover !important;
   }
   &:focus-visible {
-    outline: 2px solid @text-secondary;
+    outline: 2px solid @primary;
     outline-offset: 4px;
   }
 }
@@ -97,8 +97,12 @@
   align-items: center;
   gap: 16px;
   padding: 34px 20px 15px;
-  background: linear-gradient(transparent, #151515c7);
-  color: @surface-solid;
+  background: linear-gradient(
+    transparent,
+    fade(@bg-hero, @photo-scrim-opacity) 20px,
+    fade(@bg-hero, 90%)
+  );
+  color: @text-inverse;
   font-family: @font-mono;
   font-size: 10px;
   letter-spacing: 0.4px;

@@ -7,7 +7,7 @@
 .navbar.scrolled {
   box-shadow:
     0 1px 0 @border,
-    0 2px 8px #0000000a;
+    0 2px 8px fade(@bg-hero, 6%);
 }
 .toolbar.toolbar {
   max-width: 1280px;
@@ -28,7 +28,7 @@
   color: @text !important;
   text-decoration: none;
   &:hover {
-    color: @accent !important;
+    color: @primary-hover !important;
   }
 }
 .menuBtn.menuBtn {
@@ -53,7 +53,7 @@
 }
 .navPill {
   border-radius: @radius-full;
-  background: fade(@primary, 8%);
+  background: @surface-selected;
 }
 .navLink {
   font-family: @font-body;
@@ -73,7 +73,7 @@
     background: transparent !important;
   }
   &[aria-current='page'] {
-    color: @surface-solid !important;
+    color: @text-inverse !important;
   }
 }
 .navIndicator {
@@ -135,12 +135,12 @@
     background @duration-state @ease-out-expo,
     color @duration-state @ease-out-expo;
   &:hover {
-    background: @surface-muted;
-    color: @text !important;
+    background: @surface-selected;
+    color: @primary !important;
   }
   &.active {
     background: @primary;
-    color: @surface-solid !important;
+    color: @text-inverse !important;
   }
 }
 .drawerItemText {

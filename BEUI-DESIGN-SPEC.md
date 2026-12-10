@@ -857,13 +857,13 @@
 
 | 优先级 | 模块 | 规范条目 | 已应用参数与落点 |
 | --- | --- | --- | --- |
-| P0 | 全站主题与按钮 | V01–V03、M03、L01–L02 | 背景 `#FCFCFC`，次级面 `#F5F5F5`，卡片纸面 `#FFF`，正文 `#0B0B0B`，次级文字 `#636363`，主操作 `#171717`。卡片边线 `#0B0B0B1F`、控件边线 `#8B8B8B`，线宽 1 px。圆角 8 / 12 / 16 px，胶囊全圆，触屏主要控件短边至少 44 px。普通控件按压 120 ms E01，beUI 按钮使用 S01，二者比例均为 0.97。[Less 令牌](src/styles/tokens.less) · [MUI 主题](src/index.tsx) |
+| P0 | 全站主题与按钮 | V01–V03、M03、L01–L02 | 莫兰迪页面 `#F1F2EE`、次级面 `#E8EBE4`、卡片 `#FAF9F5`、正文 `#2D3531`、次级文字 `#535F58`、主操作 `#475B52`。卡片边线 `#D4DBD3`、控件边线 `#748579`，线宽 1 px。圆角 8 / 12 / 16 px，胶囊全圆，触屏主要控件短边至少 44 px。普通控件按压 120 ms E01，beUI 按钮使用 S01，二者比例均为 0.97。[Less 令牌](src/styles/tokens.less) · [MUI 主题](src/index.tsx) |
 | P0 | 顶栏、移动抽屉、页脚 | V02–V03、S04、M06、L06 | 顶栏高 72 px，≤768 px 时为 60 px。桌面当前页胶囊走 S04。小于 900 px 打开侧栏，宽 `min(320px, 86vw)`，390 px 视口取 320 px，外侧两角 16 px，进入 450 ms、退出 300 ms E04。页脚 44 px 图标目标。[导航](src/components/Navbar/index.tsx) · [页脚](src/components/Footer/index.module.less) |
 | P1 | 首页主图和引文 | V01–V03、M03、M05 | 摄影首屏保留全宽构图，标题第二行逐字入场，间隔 35 ms，位移 8 px，模糊从 2 px 到 0 px。位置弹簧刚度 140、阻尼 26、质量 1.2，透明度 700 ms E01，模糊 900 ms E01。主入口最小高度 48 px，按压使用 S01。释义触发 hover 120 ms，面板进入 180 ms、退出 120 ms，采用 8 px 圆角。[首页样式](src/pages/Home/index.module.less) · [首页交互](src/pages/Home/index.tsx) |
 | P1 | 作品筛选、瀑布流和时间轴 | M04、M05、L03–L05 | 视图胶囊 44 px，指示器为刚度 245、阻尼 36、质量 1.2。地点菜单进入 180 ms、退出 120 ms，按钮最小宽 160 px、圆角 12 px，类别间距 8 px。图库 16 px 列距、12 px 缩略图圆角、12 px 标注内边距。[首页](src/pages/Home/index.tsx) · [瀑布流](src/components/MasonryGallery/index.module.less) · [时间轴](src/components/TimelineGallery/index.module.less) |
-| P1 | 摄影灯箱 | V01、M06、L07 | 黑色遮罩 alpha 0.90。控件默认白色 alpha 0.10、悬停 alpha 0.20，按钮至少 44 px。遮罩 180 ms E01。换片 280 ms E04，位移 24 px，两张图交叉淡化。减少动态效果只保留 100 ms 淡化，位移 0 px。横扫判定为至少 50 px、水平位移超过纵向 1.5 倍且用时不超过 500 ms。保留原图加载、错误重试、EXIF、方向键、触摸和焦点恢复。[灯箱交互](src/components/PhotoLightbox/index.tsx) · [灯箱样式](src/components/PhotoLightbox/index.module.less) |
+| P1 | 摄影灯箱 | V01、M06、L07 | 灰绿深色遮罩 `#202A26`、alpha 0.90。控件使用 `#475B52` 实色底，悬停 `#3A4C44`，反白 `#FAF9F5`，按钮至少 44 px。遮罩 180 ms E01。换片 280 ms E04，位移 24 px，两张图交叉淡化。减少动态效果只保留 100 ms 淡化，位移 0 px。横扫判定为至少 50 px、水平位移超过纵向 1.5 倍且用时不超过 500 ms。保留原图加载、错误重试、EXIF、方向键、触摸和焦点恢复。[灯箱交互](src/components/PhotoLightbox/index.tsx) · [灯箱样式](src/components/PhotoLightbox/index.module.less) |
 | P2 | 项目、关于和 404 | V01–V03、M03、L01、L04 | 项目与关于卡片圆角 16 px、内部 padding 24 px，项目卡间距 16 px。项目按 GitHub 活动排序，关于页联系浮层采用 12 px 圆角、180 ms 进入、120 ms 退出。404 的返回按钮高 48 px。通用路由淡入 180 ms E01。[项目](src/pages/Projects/index.module.less) · [关于](src/pages/About/index.module.less) · [404](src/pages/NotFound/index.module.less) · [页面切换](src/components/PageTransition/index.tsx) |
 
-验收用固定背景色计算对比度。次级文字 `#636363` 对页面 `#FCFCFC` 为 5.86:1，对次级面 `#F5F5F5` 为 5.51:1。白字对主操作 `#171717` 为 17.93:1。控件边线 `#8B8B8B` 对页面为 3.32:1，对次级面为 3.13:1。[ST2EAM 采用值与计算输入](src/styles/tokens.less)
+本站完整莫兰迪色色值、使用位置与对比度见 [ST2EAM 设计说明](DESIGN.md#莫兰迪颜色清单)。
 
 浏览器验收覆盖 1440 × 900、768 × 1024、390 × 844 px 的作品、项目、关于和 404，包含分类选择、解除筛选、地点菜单、作品视图切换、键盘换片、触摸横扫、Escape 关闭、焦点恢复、导航抽屉和减少动态效果。

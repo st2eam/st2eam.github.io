@@ -3,15 +3,17 @@
 @import 'tailwindcss/utilities.css' layer(utilities);
 
 @theme {
-  --color-background: #fcfcfc;
-  --color-foreground: #0b0b0b;
-  --color-card: #fff;
-  --color-primary: #171717;
-  --color-primary-foreground: #fafafa;
-  --color-secondary: #f5f5f5;
-  --color-secondary-foreground: #0b0b0b;
-  --color-muted: #f5f5f5;
-  --color-muted-foreground: #636363;
-  --color-border: #8b8b8b;
-  --color-ring: #636363;
+  --color-background: #f1f2ee;
+  --color-foreground: #2d3531;
+  --color-card: #faf9f5;
+  --color-primary: #475b52;
+  --color-primary-hover: #3a4c44;
+  --color-primary-foreground: #faf9f5;
+  --color-secondary: #d9e2da;
+  --color-secondary-foreground: #2d3531;
+  --color-muted: #e8ebe4;
+  --color-muted-foreground: #535f58;
+  --color-border: #748579;
+  --color-ring: #475b52;
+  --color-scrim: #202a26;
 }

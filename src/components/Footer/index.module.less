@@ -34,10 +34,10 @@
   min-height: @target;
   padding: 0 8px;
   border-radius: @radius-full;
-  color: @text-secondary;
+  color: @primary;
   font-size: 13px;
   &:hover {
-    color: @accent-dark;
+    color: @primary-hover;
   }
 }
 .social {
@@ -48,12 +48,12 @@
   .press-feedback();
   width: @target !important;
   height: @target !important;
-  color: @text-secondary !important;
+  color: @primary !important;
   border: 1px solid @border-control;
   &:hover {
-    color: @accent-dark !important;
-    border-color: @accent;
-    background: fade(@accent, 8%);
+    color: @primary-hover !important;
+    border-color: @primary;
+    background: @surface-selected;
   }
 }
 @media @mobile {

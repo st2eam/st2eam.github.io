@@ -2,21 +2,30 @@
 // ST2EAM 摄影档案的界面变量
 // ═══════════════════════════════════════════
 
-@bg: #fcfcfc;
-@surface-muted: #f5f5f5;
-@bg-hero: #151515;
-@surface-solid: #fff;
-@text: #0b0b0b;
-@text-secondary: #636363;
+@bg: #f1f2ee;
+@surface-muted: #e8ebe4;
+@surface-selected: #d9e2da;
+@bg-hero: #202a26;
+@surface-solid: #faf9f5;
+@text: #2d3531;
+@text-secondary: #535f58;
 @text-muted: @text-secondary;
-@primary: #171717;
+@text-inverse: @surface-solid;
+@text-inverse-secondary: #e0e7df;
+@primary: #475b52;
+@primary-hover: #3a4c44;
 @accent: @text-secondary;
 @accent-dark: @primary;
-@border: #0b0b0b1f;
-@border-control: #8b8b8b;
+@border: #d4dbd3;
+@border-control: #748579;
+@success: #466352;
+@success-surface: #e5ebe4;
+@error: #7b5557;
+@error-surface: #efe3e3;
+@photo-scrim-opacity: 72%;
 @shadow-overlay:
-  0 1px 0 0 #ffffff0f inset,
-  0 24px 60px -24px #00000073;
+  0 1px 0 0 fade(@text-inverse, 6%) inset,
+  0 24px 60px -24px fade(@bg-hero, 45%);
 
 @radius: 12px;
 @radius-sm: 8px;
@@ -63,12 +72,12 @@
   font-weight: 500;
 
   &:hover {
-    background: @surface-muted;
-    color: @text;
+    background: @surface-selected;
+    color: @primary;
   }
   &[aria-pressed='true'] {
     background: @primary;
     border-color: @primary;
-    color: @surface-solid;
+    color: @text-inverse;
   }
 }

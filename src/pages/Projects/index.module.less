@@ -89,14 +89,14 @@
   line-height: 1.25;
 
   &:hover {
-    background-color: @surface-muted;
-    color: @text;
+    background-color: @surface-selected;
+    color: @primary;
   }
 
   &[aria-pressed='true'] {
     border-color: @primary;
     background-color: @primary;
-    color: @surface-solid;
+    color: @text-inverse;
   }
 }
 
@@ -189,11 +189,11 @@
 
 .sourceLink {
   border-color: @border-control;
-  color: @text-secondary;
+  color: @primary;
 
   &:hover {
     border-color: @primary;
-    color: @primary;
+    color: @primary-hover;
   }
 }
 
@@ -202,8 +202,8 @@
   background: @surface-muted;
 
   &:hover {
-    background-color: darken(@surface-muted, 5%);
-    color: @primary;
+    background-color: @surface-selected;
+    color: @primary-hover;
   }
 }
 
@@ -211,7 +211,7 @@
 .projectLink:focus-visible {
   position: relative;
   z-index: 1;
-  outline: 2px solid @text-secondary;
+  outline: 2px solid @primary;
   outline-offset: 2px;
 }
 
