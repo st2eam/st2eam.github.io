@@ -1,75 +1,59 @@
-@import '../../styles/global.less';
+@import '../../styles/tokens.less';
 .projectsPage {
   min-height: calc(100vh - 72px);
   background: @bg;
 }
 .pageHeader {
-  padding: 118px 0 62px;
-  background: @pine;
-  color: @surface-solid;
+  padding: 80px 0 32px;
+  color: @text;
 }
 .headerContent {
-  padding: 0 24px;
+  padding-bottom: 32px;
   max-width: 760px;
-}
-.headerIcon {
-  color: @accent-light;
-  font-size: 22px !important;
-  margin-bottom: 18px;
+  border-bottom: 1px solid @border;
 }
 .pageTitle {
-  font-family: @font-display !important;
-  font-size: clamp(2.5rem, 5vw, 4.5rem) !important;
+  font-family: @font-body !important;
+  font-size: clamp(36px, 5vw, 64px) !important;
   line-height: 1.1;
   margin-bottom: 14px !important;
 }
 .pageDesc {
-  color: rgba(255, 253, 248, 0.78);
+  color: @text-secondary;
   max-width: 480px;
   line-height: 1.8 !important;
 }
 .content {
-  padding: 48px 24px 100px;
+  padding-bottom: 96px;
 }
 .tagFilter {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-bottom: 38px;
+  margin-bottom: 24px;
 }
-.filterChip {
-  border-radius: 3px !important;
-  font-size: 12px !important;
-  border-color: @border !important;
-  color: @text-secondary !important;
-  &:hover {
-    border-color: @accent !important;
-  }
+.filterChip.filterChip {
+  .filter-chip();
 }
 .projectGrid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
 }
 .projectCard {
   border: 1px solid @border;
-  border-radius: @radius-xs !important;
+  border-radius: @radius-lg !important;
   box-shadow: none !important;
   background: @surface-solid !important;
   height: 100%;
-  transition:
-    transform 0.25s ease,
-    border-color 0.25s ease;
+  transition: border-color @duration-state @ease-out-expo;
+  &:focus-within,
   &:hover {
-    transform: translateY(-4px);
-    border-color: @accent;
-  }
-  &.featured {
-    border-top: 3px solid @accent;
+    border-color: @border-control;
   }
 }
 .cardContent {
-  padding: 26px !important;
+  padding: 24px !important;
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -81,15 +65,19 @@
   gap: 12px;
 }
 .projectTitle {
-  font-family: @font-display !important;
+  font-family: @font-body !important;
   color: @text;
   font-size: 20px !important;
+  font-weight: 600;
 }
 .cardActions {
   display: flex;
   gap: 2px;
 }
 .iconBtn {
+  .press-feedback();
+  width: @target;
+  height: @target;
   color: @text-muted !important;
   &:hover {
     color: @accent-dark !important;
@@ -111,17 +99,24 @@
   color: @text-muted !important;
   font-family: @font-mono;
   font-size: 10px !important;
-  border-radius: 3px !important;
+  border-radius: @radius-full !important;
 }
 .demoBtn {
+  .press-feedback();
   align-self: flex-start;
-  padding: 4px 0 !important;
-  color: @accent-dark !important;
+  min-height: @target;
+  border-radius: @radius-full !important;
+  padding: 0 16px !important;
+  background: @surface-muted !important;
+  color: @primary !important;
   text-transform: none !important;
+  &:hover {
+    background: darken(@surface-muted, 5%) !important;
+  }
 }
 @media @tablet {
   .projectGrid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 @media @mobile {
@@ -129,13 +124,10 @@
     min-height: calc(100vh - 60px);
   }
   .pageHeader {
-    padding: 86px 0 44px;
-  }
-  .headerContent {
-    padding: 0 16px;
+    padding: 48px 0 24px;
   }
   .content {
-    padding: 32px 16px 70px;
+    padding-bottom: 64px;
   }
   .projectGrid {
     grid-template-columns: 1fr;

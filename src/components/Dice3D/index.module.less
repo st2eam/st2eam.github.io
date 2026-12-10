@@ -1,4 +1,4 @@
-@import '@/styles/global.less';
+@import '@/styles/tokens.less';
 
 @dice-size: 14px;
 @half: 7px;
@@ -49,12 +49,24 @@
   transition: background-color 0.35s @ease-out-quart;
 }
 
-.front  { transform: translateZ(@half); }
-.back   { transform: rotateY(180deg) translateZ(@half); }
-.right  { transform: rotateY(90deg) translateZ(@half); }
-.left   { transform: rotateY(-90deg) translateZ(@half); }
-.top    { transform: rotateX(90deg) translateZ(@half); }
-.bottom { transform: rotateX(-90deg) translateZ(@half); }
+.front {
+  transform: translateZ(@half);
+}
+.back {
+  transform: rotateY(180deg) translateZ(@half);
+}
+.right {
+  transform: rotateY(90deg) translateZ(@half);
+}
+.left {
+  transform: rotateY(-90deg) translateZ(@half);
+}
+.top {
+  transform: rotateX(90deg) translateZ(@half);
+}
+.bottom {
+  transform: rotateX(-90deg) translateZ(@half);
+}
 
 .pip {
   width: 3px;
@@ -65,13 +77,27 @@
   align-self: center;
 }
 
-.tl { grid-area: 1 / 1; }
-.tr { grid-area: 1 / 3; }
-.ml { grid-area: 2 / 1; }
-.mr { grid-area: 2 / 3; }
-.c  { grid-area: 2 / 2; }
-.bl { grid-area: 3 / 1; }
-.br { grid-area: 3 / 3; }
+.tl {
+  grid-area: 1 / 1;
+}
+.tr {
+  grid-area: 1 / 3;
+}
+.ml {
+  grid-area: 2 / 1;
+}
+.mr {
+  grid-area: 2 / 3;
+}
+.c {
+  grid-area: 2 / 2;
+}
+.bl {
+  grid-area: 3 / 1;
+}
+.br {
+  grid-area: 3 / 3;
+}
 
 @keyframes spin-y {
   from {

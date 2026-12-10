@@ -1,95 +1,70 @@
-@import '@/styles/global.less';
+@import '@/styles/tokens.less';
 
 .gallery {
-  padding: 0 24px;
+  min-width: 0;
 
-  @media @mobile {
-    padding: 0 12px;
+  // MUI Masonry adds half a gutter as a margin on each item.
+  > :global(.MuiMasonry-root) {
+    width: calc(100% + 16px);
   }
 }
 
-.skeletonCard {
-  border-radius: @radius-xs;
-  overflow: hidden;
-  background: transparent;
-  box-shadow: none;
+.skeletonCard,
+.cardButton {
+  border-radius: @radius;
 }
 
 .cardOuter {
-  /* Masonry 直接子节点：不要写死 width，交给 MUI 计算列宽 */
   max-width: 100%;
 }
 
 .cardButton {
+  .press-feedback();
   display: block;
   width: 100%;
   padding: 0;
-  margin: 0;
-  border: none;
-  background: transparent;
+  border: 1px solid @border;
+  overflow: hidden;
+  background: @surface-solid;
   cursor: pointer;
   text-align: left;
   font: inherit;
   color: inherit;
+  transition:
+    border-color @duration-state @ease-out-expo,
+    scale @duration-press @ease-out-expo;
 
+  &:hover,
   &:focus-visible {
-    outline: 2px solid @accent;
-    outline-offset: 3px;
-    border-radius: @radius;
+    border-color: @border-control;
   }
 }
 
-.card {
-  position: relative;
-  border-radius: @radius;
-  overflow: hidden;
-  background: @surface-solid;
-  border: 1px solid @border;
-  box-shadow: none;
-  transition:
-    box-shadow 0.5s @ease-out-expo,
-    border-color 0.5s @ease-out-expo;
-
-  @media @mobile {
-    border-radius: 16px;
-  }
-
-  &:hover {
-    box-shadow: @shadow-sm;
-    border-color: @border;
-
-    .img {
-      transform: scale(1.06);
-    }
-
-    .overlay {
-      opacity: 1;
-    }
-  }
-
-  &:focus-within .overlay {
-    opacity: 1;
-  }
+.card,
+.imgWrap {
+  display: block;
 }
 
 .imgWrap {
   position: relative;
   overflow: hidden;
   width: 100%;
-  background: fade(@text-muted, 6%);
+  background: @surface-muted;
+}
+
+.img,
+.imgSkeleton,
+.imgError {
+  position: absolute;
+  inset: 0;
 }
 
 .img {
-  position: absolute;
-  inset: 0;
   width: 100%;
   height: 100%;
-  display: block;
   object-fit: cover;
   opacity: 0;
-  transition:
-    opacity 0.45s ease,
-    transform 0.7s @ease-out-expo;
+  transition: opacity @duration-state @ease-out-expo;
 
   &.imgLoaded {
     opacity: 1;
@@ -97,82 +72,32 @@
 }
 
 .imgSkeleton {
-  position: absolute;
-  inset: 0;
   width: 100% !important;
   height: 100% !important;
-  border-radius: 0;
 }
 
 .imgError {
-  position: absolute;
-  inset: 0;
+  display: grid;
+  place-items: center;
+  color: @text-secondary;
+}
+
+.caption {
+  display: grid;
+  gap: 4px;
+  padding: 12px;
+}
+
+.imgTitle.imgTitle {
+  font: 600 14px/1.5 @font-body;
+  color: @text;
+}
+
+.imgCat.imgCat,
+.imgLocation.imgLocation {
   display: flex;
   align-items: center;
-  justify-content: center;
-  background: fade(@text-muted, 6%);
-}
-
-.overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    to top,
-    rgba(0, 0, 0, 0.55) 0%,
-    rgba(0, 0, 0, 0.08) 40%,
-    transparent 100%
-  );
-  opacity: 0;
-  transition: opacity 0.45s ease;
-  display: flex;
-  align-items: flex-end;
-  padding: 24px;
-}
-
-.overlayInner {
-  transform: translateY(8px);
-  transition: transform 0.5s @ease-out-expo;
-
-  .card:hover & {
-    transform: translateY(0);
-  }
-}
-
-@media @mobile {
-  .overlay {
-    opacity: 1;
-    padding: 16px;
-  }
-  .overlayInner {
-    transform: translateY(0);
-  }
-}
-
-.imgTitle {
-  font-family: @font-body;
-  font-size: 15px;
-  font-weight: 600;
-  color: #fff;
-  margin-bottom: 4px;
-  letter-spacing: 0.3px;
-}
-
-.imgCat {
-  display: flex;
-  align-items: center;
-  font-family: @font-mono;
-  font-size: 11px;
-  font-weight: 400;
-  color: rgba(255, 255, 255, 0.65);
-  letter-spacing: 1px;
-  text-transform: uppercase;
-}
-
-.imgLocation {
-  display: flex;
-  align-items: center;
-  font-family: @font-body;
-  font-size: 11px;
-  color: rgba(255, 255, 255, 0.55);
-  margin-top: 2px;
+  color: @text-secondary;
+  font: 400 12px/1.5 @font-body;
+  overflow-wrap: anywhere;
 }

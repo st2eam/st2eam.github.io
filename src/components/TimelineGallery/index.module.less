@@ -1,151 +1,70 @@
-@import '@/styles/global.less';
+@import '@/styles/tokens.less';
 
 .timeline {
   position: relative;
-  padding: 0 24px 40px 56px;
-
-  @media @mobile {
-    padding: 0 12px 24px 40px;
-  }
+  padding-bottom: 32px;
 }
 
 .timelineLine {
   position: absolute;
-  left: 78px;
-  top: 0;
-  bottom: 0;
+  inset: 10px auto 32px 5px;
   width: 1px;
-  background: linear-gradient(
-    to bottom,
-    transparent,
-    fade(@accent, 20%) 10%,
-    fade(@accent, 20%) 90%,
-    transparent
-  );
-
-  @media @mobile {
-    left: 52px;
-  }
+  background: @border;
 }
 
-// ── Date group ──
 .group {
   position: relative;
-  margin-bottom: 56px;
+  margin-bottom: 32px;
 
   &:last-child {
     margin-bottom: 0;
-  }
-
-  @media @mobile {
-    margin-bottom: 40px;
   }
 }
 
 .groupHeader {
   display: flex;
   align-items: center;
-  gap: 20px;
-  margin-bottom: 24px;
-  position: relative;
-
-  @media @mobile {
-    gap: 14px;
-    margin-bottom: 16px;
-  }
+  gap: 12px;
+  margin-bottom: 8px;
 }
 
 .dot {
+  position: relative;
   width: 11px;
   height: 11px;
+  border: 2px solid @bg;
   border-radius: 50%;
-  background: @accent;
-  border: 2.5px solid @bg;
-  box-shadow: 0 0 0 3px fade(@accent, 25%);
+  background: @primary;
   flex-shrink: 0;
-  position: relative;
-  z-index: 1;
-  transition:
-    transform 0.4s @ease-spring,
-    box-shadow 0.4s ease;
-
-  &::before,
-  &::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: 50%;
-    background: fade(@accent, 35%);
-    z-index: -1;
-    animation: pulse-ring 2.6s ease-out infinite;
-  }
-
-  &::after {
-    animation-delay: 1.3s;
-  }
-
-  .group:hover & {
-    transform: scale(1.3);
-    box-shadow: 0 0 0 4px fade(@accent, 35%);
-  }
-
-  @media @mobile {
-    width: 9px;
-    height: 9px;
-  }
 }
 
 .dateInfo {
   display: flex;
   align-items: baseline;
-  gap: 12px;
+  flex-wrap: wrap;
+  gap: 4px 12px;
 }
 
-.dateLabel {
-  font-family: @font-display;
-  font-size: 20px;
-  font-weight: 600;
+.dateLabel.dateLabel {
+  font: 600 18px/1.5 @font-body;
   color: @text;
-  letter-spacing: -0.3px;
-
-  @media @mobile {
-    font-size: 16px;
-  }
 }
 
-.photoCount {
-  font-family: @font-mono;
-  font-size: 12px;
-  color: @text-muted;
-  letter-spacing: 0.5px;
+.photoCount.photoCount {
+  font: 400 12px/1.5 @font-body;
+  color: @text-secondary;
 }
 
-// ── Photo row ──
 .photoRow {
   display: flex;
+  align-items: flex-start;
   gap: 16px;
   overflow-x: auto;
-  padding: 4px 0 12px 32px;
-  scroll-snap-type: x mandatory;
-  -webkit-overflow-scrolling: touch;
-
-  &::-webkit-scrollbar {
-    height: 4px;
-  }
-
-  &::-webkit-scrollbar-track {
-    background: transparent;
-  }
-
-  &::-webkit-scrollbar-thumb {
-    background: fade(@text-muted, 25%);
-    border-radius: 10px;
-  }
-
-  @media @mobile {
-    gap: 10px;
-    padding-left: 24px;
-  }
+  padding: 5px 5px 12px;
+  margin-left: 18px;
+  scroll-padding-inline: 5px;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
 }
 
 .skeletonCard {
@@ -155,72 +74,50 @@
   flex-shrink: 0;
 }
 
-// ── Timeline card ──
 .timelineCard {
-  flex-shrink: 0;
-  width: 320px;
+  .press-feedback();
+  flex: 0 0 auto;
+  width: min(320px, 100%);
   padding: 0;
-  margin: 0;
-  border: none;
-  background: transparent;
+  border: 1px solid @border;
+  border-radius: @radius;
+  overflow: hidden;
+  background: @surface-solid;
   font: inherit;
   color: inherit;
   text-align: left;
   scroll-snap-align: start;
   cursor: pointer;
-  transition: transform 0.55s @ease-spring;
+  transition:
+    border-color @duration-state @ease-out-expo,
+    scale @duration-press @ease-out-expo;
 
+  &:hover,
   &:focus-visible {
-    outline: 2px solid @accent;
-    outline-offset: 3px;
-    border-radius: @radius-sm;
-  }
-
-  &:hover {
-    transform: translateY(-3px);
-
-    .cardImgWrap {
-      box-shadow: @shadow-sm;
-    }
-
-    .cardImg {
-      transform: scale(1.07);
-    }
-
-    .cardOverlay {
-      opacity: 1;
-    }
-  }
-
-  &:focus-visible {
-    outline: 2px solid @pine;
-    outline-offset: 4px;
-  }
-
-  @media @mobile {
-    width: 260px;
+    border-color: @border-control;
   }
 }
 
 .cardImgWrap {
   position: relative;
   overflow: hidden;
-  background: fade(@text-muted, 6%);
+  background: @surface-muted;
   display: block;
-  border-radius: @radius-xs;
-  box-shadow: none;
+}
+
+.cardImg,
+.cardSkeleton,
+.cardError {
+  position: absolute;
+  inset: 0;
 }
 
 .cardImg {
-  position: absolute;
-  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
   opacity: 0;
-  transition:
-    opacity 0.5s ease,
-    transform 0.7s @ease-out-expo;
+  transition: opacity @duration-state @ease-out-expo;
 }
 
 .cardImgLoaded {
@@ -228,50 +125,38 @@
 }
 
 .cardSkeleton {
-  position: absolute;
-  inset: 0;
   width: 100% !important;
   height: 100% !important;
-  border-radius: 0;
 }
 
 .cardError {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: fade(@text-muted, 6%);
+  display: grid;
+  place-items: center;
+  color: @text-secondary;
 }
 
-.cardOverlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    to top,
-    rgba(0, 0, 0, 0.6) 0%,
-    rgba(0, 0, 0, 0.05) 50%,
-    transparent 100%
-  );
-  opacity: 0;
-  transition: opacity 0.4s ease;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  padding: 16px 18px;
+.cardCaption {
+  display: grid;
+  gap: 4px;
+  padding: 12px;
 }
 
-.cardTitle {
-  font-family: @font-body;
-  font-size: 14px;
-  font-weight: 600;
-  color: #fff;
-  margin-bottom: 2px;
+.cardTitle.cardTitle {
+  font: 600 14px/1.5 @font-body;
+  color: @text;
 }
 
-.cardExif {
-  font-family: @font-mono;
-  font-size: 10px;
-  color: rgba(255, 255, 255, 0.55);
-  letter-spacing: 0.5px;
+.cardExif.cardExif {
+  font: 400 11px/1.5 @font-mono;
+  color: @text-secondary;
+  overflow-wrap: anywhere;
+}
+
+@media @mobile {
+  .photoRow {
+    gap: 12px;
+  }
+  .timelineCard {
+    width: min(260px, 100%);
+  }
 }

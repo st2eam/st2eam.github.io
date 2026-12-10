@@ -1,15 +1,15 @@
-@import '@/styles/global.less';
+@import '@/styles/tokens.less';
 .navbar {
-  background: fade(@bg, 96%) !important;
-  transition:
-    background-color 0.3s ease,
-    box-shadow 0.3s ease;
+  background: @bg !important;
+  box-shadow: 0 1px 0 @border;
+  transition: box-shadow @duration-state @ease-out-expo;
 }
 .navbar.scrolled {
-  background: fade(@bg, 99%) !important;
-  box-shadow: 0 1px 0 @border;
+  box-shadow:
+    0 1px 0 @border,
+    0 2px 8px #0000000a;
 }
-.toolbar {
+.toolbar.toolbar {
   max-width: 1280px;
   width: 100%;
   margin: 0 auto;
@@ -31,13 +31,20 @@
     color: @accent !important;
   }
 }
-.menuBtn {
+.menuBtn.menuBtn {
   color: @text !important;
+  width: @target;
+  height: @target;
+  margin-left: auto;
+  .press-feedback();
 }
 .navLinks {
   display: flex;
-  gap: 2px;
+  gap: 4px;
   margin-left: auto;
+  background: @surface-muted;
+  border-radius: @radius-full;
+  padding: 4px;
 }
 .navLink {
   font-family: @font-body;
@@ -46,31 +53,35 @@
   letter-spacing: 0.3px;
   text-transform: none !important;
   color: @text-secondary !important;
-  padding: 10px 14px !important;
-  border-radius: 0 !important;
+  padding: 0 16px !important;
+  min-height: @target;
+  border-radius: @radius-full !important;
   position: relative;
+  isolation: isolate;
+  .press-feedback();
   &:hover {
     color: @text !important;
     background: transparent !important;
   }
   &.active {
-    color: @text !important;
+    color: @surface-solid !important;
   }
-  &.active::after {
-    content: '';
-    position: absolute;
-    left: 14px;
-    right: 14px;
-    bottom: 5px;
-    height: 2px;
-    background: @accent;
-  }
+}
+.navIndicator {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: @primary;
+  pointer-events: none;
+}
+.navLabel {
+  position: relative;
 }
 .drawerRoot :global(.MuiDrawer-paper) {
   width: min(320px, 86vw);
-  background: @bg;
-  border-left: none;
-  box-shadow: -20px 0 60px rgba(0, 0, 0, 0.12);
+  background: @surface-solid;
+  border-radius: @radius-lg 0 0 @radius-lg;
+  box-shadow: @shadow-overlay;
 }
 .mobileDrawer {
   height: 100%;
@@ -80,7 +91,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 20px 28px;
+  padding: 16px 24px;
   margin-bottom: 8px;
 }
 .drawerLogo {
@@ -91,30 +102,30 @@
 }
 .closeBtn {
   color: @text-muted !important;
-  width: 36px;
-  height: 36px;
+  width: @target;
+  height: @target;
+  .press-feedback();
 }
 .drawerList {
   padding: 0 16px !important;
 }
 .drawerItem {
-  padding: 14px 20px !important;
+  min-height: @target;
+  padding: 8px 16px !important;
   margin-bottom: 4px !important;
-  border-radius: @radius-xs !important;
+  border-radius: @radius-sm !important;
   text-decoration: none;
   color: @text-secondary !important;
   transition:
-    background 0.2s ease,
-    color 0.2s ease;
-  border-left: 3px solid transparent;
+    background @duration-state @ease-out-expo,
+    color @duration-state @ease-out-expo;
   &:hover {
-    background: fade(@accent, 6%);
+    background: @surface-muted;
     color: @text !important;
   }
   &.active {
-    background: fade(@accent, 10%);
-    color: @accent-dark !important;
-    border-left-color: @accent;
+    background: @primary;
+    color: @surface-solid !important;
   }
 }
 .drawerItemText {

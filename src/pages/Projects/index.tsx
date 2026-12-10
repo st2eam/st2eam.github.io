@@ -9,7 +9,6 @@ import IconButton from '@mui/material/IconButton';
 import Button from '@mui/material/Button';
 import GitHub from '@mui/icons-material/GitHub';
 import Launch from '@mui/icons-material/Launch';
-import Code from '@mui/icons-material/Code';
 import styles from './index.module.less';
 
 interface Project {
@@ -19,7 +18,6 @@ interface Project {
   tags: string[];
   github?: string;
   demo?: string;
-  featured?: boolean;
 }
 
 const projects: Project[] = [
@@ -30,7 +28,6 @@ const projects: Project[] = [
     tags: ['React', 'TypeScript', 'Material UI', 'Less'],
     github: 'https://github.com/st2eam/st2eam.github.io',
     demo: 'https://st2eam.github.io',
-    featured: true,
   },
   {
     id: '2',
@@ -39,7 +36,6 @@ const projects: Project[] = [
     tags: ['Docsify', 'Markdown', 'GitHub Pages'],
     github: 'https://github.com/st2eam/notes',
     demo: 'https://st2eam.github.io/notes/',
-    featured: true,
   },
   {
     id: '3',
@@ -85,7 +81,6 @@ const Projects: React.FC = () => {
       <Box className={styles.pageHeader}>
         <Container maxWidth="lg">
           <Box className={styles.headerContent}>
-            <Code className={styles.headerIcon} />
             <Typography variant="h3" component="h1" className={styles.pageTitle}>
               项目展示
             </Typography>
@@ -97,12 +92,11 @@ const Projects: React.FC = () => {
       </Box>
 
       <Container maxWidth="lg" className={styles.content}>
-        <Box className={styles.tagFilter}>
+        <Box className={styles.tagFilter} role="group" aria-label="项目标签">
           <Chip
             label="全部"
             onClick={() => setSelectedTag(null)}
-            color={selectedTag === null ? 'secondary' : 'default'}
-            variant={selectedTag === null ? 'filled' : 'outlined'}
+            aria-pressed={selectedTag === null}
             className={styles.filterChip}
           />
           {allTags.map(tag => (
@@ -110,8 +104,7 @@ const Projects: React.FC = () => {
               key={tag}
               label={tag}
               onClick={() => setSelectedTag(tag === selectedTag ? null : tag)}
-              color={tag === selectedTag ? 'secondary' : 'default'}
-              variant={tag === selectedTag ? 'filled' : 'outlined'}
+              aria-pressed={tag === selectedTag}
               className={styles.filterChip}
             />
           ))}
@@ -128,33 +121,23 @@ const Projects: React.FC = () => {
 };
 
 const ProjectCard: React.FC<{ project: Project }> = ({ project }) => (
-  <Card className={`${styles.projectCard} ${project.featured ? styles.featured : ''}`}>
+  <Card component="article" className={styles.projectCard}>
     <CardContent className={styles.cardContent}>
       <Box className={styles.cardHeader}>
-        <Typography variant="h6" className={styles.projectTitle}>
+        <Typography component="h2" className={styles.projectTitle}>
           {project.title}
         </Typography>
         <Box className={styles.cardActions}>
           {project.github && (
             <IconButton
               size="small"
+              aria-label={`${project.title} 的 GitHub 仓库`}
               href={project.github}
               target="_blank"
               rel="noopener noreferrer"
               className={styles.iconBtn}
             >
               <GitHub fontSize="small" />
-            </IconButton>
-          )}
-          {project.demo && (
-            <IconButton
-              size="small"
-              href={project.demo}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={styles.iconBtn}
-            >
-              <Launch fontSize="small" />
             </IconButton>
           )}
         </Box>

@@ -1,12 +1,11 @@
-@import '../../styles/global.less';
+@import '../../styles/tokens.less';
 .aboutPage {
   min-height: calc(100vh - 72px);
   background: @bg;
 }
 .header {
-  padding: 118px 0 64px;
-  text-align: center;
-  background: @bg-warm;
+  padding: 80px 0 48px;
+  background: @surface-muted;
 }
 .profileWrap {
   display: flex;
@@ -19,10 +18,10 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 22px;
-  border: 1px solid @accent;
-  color: @accent-dark;
-  border-radius: 50%;
+  margin-bottom: 16px;
+  background: @primary;
+  color: @surface-solid;
+  border-radius: @radius-lg;
 }
 .logoIcon {
   font-size: 26px !important;
@@ -41,7 +40,7 @@
 }
 .slogan {
   font-family: @font-display;
-  color: @pine;
+  color: @primary;
   font-size: 18px;
   letter-spacing: 3px;
   margin-bottom: 20px !important;
@@ -51,10 +50,11 @@
   gap: 8px;
 }
 .socialBtn {
-  width: 42px !important;
-  height: 42px !important;
+  .press-feedback();
+  width: @target !important;
+  height: @target !important;
   color: @text-secondary !important;
-  border: 1px solid @border;
+  border: 1px solid @border-control;
   &:hover {
     color: @accent-dark !important;
     border-color: @accent;
@@ -65,8 +65,8 @@
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 0;
-  margin-top: 46px;
-  padding: 20px 0;
+  margin-top: 48px;
+  padding: 16px 0;
   border-top: 1px solid @border;
   border-bottom: 1px solid @border;
 }
@@ -102,27 +102,20 @@
 .content {
   padding: 72px 24px 110px;
 }
-.glassCard {
+.sectionCard {
   height: 100%;
-  border: 0 !important;
-  border-top: 1px solid @border !important;
-  border-radius: 0 !important;
+  border: 1px solid @border !important;
+  border-radius: @radius-lg !important;
   box-shadow: none !important;
-  background: transparent !important;
+  background: @surface-solid !important;
 }
 .cardInner {
-  padding: 28px 0 !important;
-}
-.cardLabel {
-  font-family: @font-mono;
-  font-size: 10px;
-  letter-spacing: 2px;
-  color: @accent-dark;
-  margin-bottom: 8px !important;
+  padding: 24px !important;
 }
 .cardTitle {
-  font-family: @font-display !important;
+  font-family: @font-body !important;
   font-size: 28px !important;
+  font-weight: 600;
   color: @text;
   margin-bottom: 18px !important;
 }
@@ -159,13 +152,15 @@
   font-size: 14px !important;
 }
 .barTrack {
+  display: block;
   height: 4px;
   background: fade(@text, 10%);
   margin-top: 8px;
 }
 .barFill {
+  display: block;
   height: 100%;
-  background: @pine;
+  background: @primary;
 }
 .chipWrap {
   display: flex;
@@ -175,14 +170,14 @@
 .eqChip {
   border-color: @border !important;
   color: @text-secondary !important;
-  border-radius: 3px !important;
+  border-radius: @radius-full !important;
 }
 @media @mobile {
   .aboutPage {
     min-height: calc(100vh - 60px);
   }
   .header {
-    padding: 86px 16px 42px;
+    padding: 48px 0 32px;
   }
   .statsGrid {
     grid-template-columns: repeat(2, 1fr);
@@ -192,7 +187,7 @@
     display: none;
   }
   .content {
-    padding: 46px 16px 78px;
+    padding: 32px 16px 64px;
   }
   .cardTitle {
     font-size: 24px !important;

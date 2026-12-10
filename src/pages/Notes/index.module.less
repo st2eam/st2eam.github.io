@@ -1,9 +1,46 @@
-@import '../../styles/global.less';
+@import '../../styles/tokens.less';
 .notesPage {
-  height: calc(100dvh - 72px);
-  overflow: hidden;
-  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
   background: @bg;
+}
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px clamp(16px, 4vw, 56px);
+  border-bottom: 1px solid @border;
+  background: @surface-muted;
+
+  h1 {
+    font-size: 16px;
+    font-weight: 600;
+  }
+}
+.directLink {
+  .press-feedback();
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: @target;
+  padding: 0 12px;
+  border: 1px solid @border-control;
+  border-radius: @radius-full;
+  font-size: 13px;
+  color: @primary;
+  background: @surface-solid;
+
+  svg {
+    width: 16px;
+    height: 16px;
+  }
+}
+.reader {
+  position: relative;
+  flex: 1;
+  min-height: 0;
 }
 .notesPage iframe {
   display: block;
@@ -22,9 +59,4 @@
   background: @bg;
   z-index: 1;
   pointer-events: none;
-}
-@media @mobile {
-  .notesPage {
-    height: calc(100dvh - 60px);
-  }
 }

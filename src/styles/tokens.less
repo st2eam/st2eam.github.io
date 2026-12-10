@@ -1,0 +1,74 @@
+// ═══════════════════════════════════════════
+// ST2EAM 摄影档案的界面变量
+// ═══════════════════════════════════════════
+
+@bg: #fcfcfc;
+@surface-muted: #f5f5f5;
+@bg-hero: #151515;
+@surface-solid: #fff;
+@text: #0b0b0b;
+@text-secondary: #636363;
+@text-muted: @text-secondary;
+@primary: #171717;
+@accent: @text-secondary;
+@accent-dark: @primary;
+@border: #0b0b0b1f;
+@border-control: #8b8b8b;
+@shadow-overlay:
+  0 1px 0 0 #ffffff0f inset,
+  0 24px 60px -24px #00000073;
+
+@radius: 12px;
+@radius-sm: 8px;
+@radius-lg: 16px;
+@radius-full: 9999px;
+@target: 44px;
+
+@font-display: 'Songti SC', 'STSong', 'Noto Serif CJK SC', SimSun, serif;
+@font-display-latin: 'Playfair Display', Georgia, serif;
+@font-body: 'DM Sans', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+@font-mono: 'Space Mono', 'Consolas', monospace;
+
+@mobile: ~'(max-width: 768px)';
+@tablet: ~'(max-width: 1024px)';
+
+@ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+@ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+@duration-press: 120ms;
+@duration-state: 180ms;
+
+.press-feedback() {
+  transition: scale @duration-press @ease-out-expo;
+
+  &:active:not(:disabled):not([aria-disabled='true']) {
+    scale: 0.97;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &:active:not(:disabled):not([aria-disabled='true']) {
+      scale: 1;
+    }
+  }
+}
+
+.filter-chip() {
+  .press-feedback();
+  flex: 0 0 auto;
+  height: @target;
+  border: 1px solid @border-control;
+  border-radius: @radius-full;
+  background: @surface-solid;
+  color: @text-secondary;
+  font-size: 13px;
+  font-weight: 500;
+
+  &:hover {
+    background: @surface-muted;
+    color: @text;
+  }
+  &[aria-pressed='true'] {
+    background: @primary;
+    border-color: @primary;
+    color: @surface-solid;
+  }
+}
