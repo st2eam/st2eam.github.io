@@ -1,4 +1,4 @@
-@import '../../styles/global.less';
+@import '../../styles/tokens.less';
 
 .notFound {
   min-height: min(760px, calc(100vh - 72px));
@@ -28,7 +28,8 @@
   right: 18px;
   margin: 0;
   padding: 9px 12px;
-  background: @pine;
+  border-radius: @radius-full;
+  background: @primary;
   color: @surface-solid;
   font-family: @font-mono;
   font-size: 11px;
@@ -54,19 +55,20 @@
 }
 
 .homeButton {
+  .press-feedback();
   min-height: 48px;
   padding: 0 18px !important;
-  border-radius: 4px !important;
-  background: @pine !important;
+  border-radius: @radius-full !important;
+  background: @primary !important;
   color: @surface-solid !important;
   font-size: 14px !important;
   font-weight: 600 !important;
   text-transform: none !important;
   &:hover {
-    background: darken(@pine, 8%) !important;
+    background: #333 !important;
   }
   &:focus-visible {
-    outline: 2px solid @pine;
+    outline: 2px solid @text-secondary;
     outline-offset: 4px;
   }
 }
@@ -75,7 +77,8 @@
   min-width: 0;
   position: relative;
   margin: 0;
-  background: @bg-warm;
+  background: @surface-muted;
+  border-radius: @radius-lg;
   overflow: hidden;
 }
 
@@ -94,8 +97,8 @@
   align-items: center;
   gap: 16px;
   padding: 34px 20px 15px;
-  background: linear-gradient(transparent, rgba(17, 21, 18, 0.78));
-  color: #fffdf8;
+  background: linear-gradient(transparent, #151515c7);
+  color: @surface-solid;
   font-family: @font-mono;
   font-size: 10px;
   letter-spacing: 0.4px;

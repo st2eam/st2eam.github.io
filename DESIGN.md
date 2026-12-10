@@ -1,43 +1,30 @@
-# ST2EAM · 东方山野诗集
+# ST2EAM 摄影档案
 
-## Direction
+[beUI Web 设计与动效规范](BEUI-DESIGN-SPEC.md) 是参考数值、来源和本站迁移记录。
 
-An editorial photography book shaped by mist, mountain paths, and quiet observation. The interface recedes so the real image, its caption, and its context carry the story.
+## 方向
 
-## Palette
+全宽摄影首屏承载中文标题、随机引文和照片出处。作品区使用近黑白界面，统一呈现分类、地点、瀑布流与时间轴。项目、关于和 404 共用同一套界面颜色和控件。
 
-- Paper: `#F2EFE7`
-- Paper deep: `#E8E1D4`
-- Ink: `#1D1C18`
-- Ink muted: `#625F57`
-- Pine: `#31463B`
-- Copper: `#9B7952`
-- Hairline: `rgba(29, 28, 24, 0.14)`
-- Night surface: `#111512`
+## 界面令牌
 
-## Typography
+| 用途 | ST2EAM 值 |
+| --- | --- |
+| 页面、次级面、卡片 | `#FCFCFC`、`#F5F5F5`、`#FFFFFF` |
+| 正文、次级正文、主操作 | `#0B0B0B`、`#636363`、`#171717` |
+| 取景深色底、灯箱遮罩 | `#151515`、`rgba(0, 0, 0, 0.90)` |
+| 卡片、控件边线 | 1 px `#0B0B0B1F`、1 px `#8B8B8B` |
+| 圆角 | 8 px 浮层与灯箱图像、12 px 照片卡与地点选择、16 px 内容面板、全圆操作控件 |
+| 基础间距档 | 4 / 8 / 12 / 16 / 24 / 32 px |
+| 主控件触摸目标与焦点 | 最短边 44 px，键盘焦点描边 2 px |
 
-- Chinese display: `Songti SC`, `STSong`, `Noto Serif CJK SC`, serif.
-- Latin display mark: `Playfair Display`, Georgia, serif.
-- Interface/body: `DM Sans`, `PingFang SC`, `Microsoft YaHei`, sans-serif.
-- Measurement metadata: `Space Mono`, Consolas, monospace.
+界面使用 DM Sans 和中文无衬线回退，首屏标题与引文使用宋体栈。Latin 字标保留既有 Playfair Display 字体栈，拍摄参数使用 Space Mono 和等宽回退。定义见 [Less 令牌](src/styles/tokens.less)。
 
-Large titles are compact but never overflow. Body measure stays around 65–75ch. Copper is an accent and index color, never the main text color on paper.
+## 页面与交互
 
-## Composition
+- 每次载入独立选择一张真实风光图和一条引文。进入作品后可按分类、地点过滤，也可浏览时间轴。两种图库的照片信息随缩略图直接显示。
+- 主导航的当前页和作品视图使用滑动胶囊。桌面导航走共享布局弹簧 `360 / 32 / 0.6`，作品视图走 Tabs 弹簧 `245 / 36 / 1.2`。按压用 120 ms、比例 0.97。公共进入曲线为 `cubic-bezier(0.16, 1, 0.3, 1)`。
+- 灯箱采用 180 ms 遮罩淡化，换片采用 280 ms、24 px 横向位移和交叉淡化。减少动态效果时灯箱使用 100 ms 和 0 px 位移，导航与选择状态立即更新。可按键、滑动或从工具栏切换，关闭后焦点返回打开照片的控件。
+- 项目列表按近期 GitHub 提交活动排序。关于页的联系面板支持打开 GitHub、桌游站及邮件，并提供邮箱复制反馈。项目与资料的外部入口继续来自现有配置。
 
-- A full-bleed photograph fills the Home Hero beneath the navigation. On desktop, the Songti title and outlined archive action sit on the left. The quotation and its author sit lower on the right, with the photo caption at the bottom edge. Mobile stacks the same content over the image.
-- Each page load independently picks a random Hero photograph from the real `风光` archive and a random quotation from `src/config/quotes.ts`. Both stay fixed during the current browse, including filter changes and route navigation. The fog-forest frame `DSC04146.jpg` remains one of the available photographs.
-- The archive pairs its title with the view switcher and groups filters directly above the photographs. It uses generous gutters, restrained image corners, and metadata revealed through hover, focus, or opening the viewer.
-- Projects is a quiet secondary archive, not a competing hero.
-- Footer is a quiet index of the three public routes, identity, contact, and the existing GitHub/email links.
-
-## Interaction and Motion
-
-Use one authored scroll/hero reveal, subtle page transitions, deliberate image hover states, and the lightbox's intentional image/toolbar transitions. Content remains visible by default and all non-essential motion turns off for reduced-motion users.
-
-Historical initial split-layout references are stored at `.impeccable/mocks/decision/home-desktop.png` (1440×900) and `.impeccable/mocks/decision/home-mobile.png` (390×844). The current user-approved Hero uses the full-background composition described above. These images remain historical decision artifacts only; generated imagery is never shipped as photography content.
-
-## Anti-patterns to Avoid
-
-No automatic Hero changes during the current browse, gradient text, glassmorphism cards, excessive pills, continuous marquee decoration, low-contrast gray copy, fake photography, or template-like metric/card scaffolding.
+共享动效参数见 [Motion 令牌](src/styles/motion.ts)。路由、数据和摄影文件都在既有入口下使用。

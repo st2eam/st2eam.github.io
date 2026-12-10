@@ -1,8 +1,8 @@
-@import '@/styles/global.less';
+@import '@/styles/tokens.less';
 .footer {
   border-top: 1px solid @border;
-  background: @bg-warm;
-  padding: 44px 0 36px;
+  background: @surface-muted;
+  padding: 40px 0 32px;
 }
 .inner {
   display: grid;
@@ -26,9 +26,14 @@
 .links {
   display: flex;
   flex-wrap: wrap;
-  gap: 22px;
+  gap: 8px;
 }
 .link {
+  display: inline-flex;
+  align-items: center;
+  min-height: @target;
+  padding: 0 8px;
+  border-radius: @radius-full;
   color: @text-secondary;
   font-size: 13px;
   &:hover {
@@ -40,10 +45,11 @@
   gap: 6px;
 }
 .socialBtn {
-  width: 40px !important;
-  height: 40px !important;
+  .press-feedback();
+  width: @target !important;
+  height: @target !important;
   color: @text-secondary !important;
-  border: 1px solid @border;
+  border: 1px solid @border-control;
   &:hover {
     color: @accent-dark !important;
     border-color: @accent;

@@ -4,7 +4,6 @@ import Typography from '@mui/material/Typography';
 import Skeleton from '@mui/material/Skeleton';
 import { PhotoConfig } from '@/config/photos';
 import PhotoLightbox from '@/components/PhotoLightbox';
-import ScrollReveal from '@/components/ScrollReveal';
 import styles from './index.module.less';
 
 interface TimelineGalleryProps {
@@ -45,8 +44,18 @@ function formatDateLabel(date: string): string {
   const d = new Date(date);
   if (isNaN(d.getTime())) return date;
   const months = [
-    '一月', '二月', '三月', '四月', '五月', '六月',
-    '七月', '八月', '九月', '十月', '十一月', '十二月',
+    '一月',
+    '二月',
+    '三月',
+    '四月',
+    '五月',
+    '六月',
+    '七月',
+    '八月',
+    '九月',
+    '十月',
+    '十一月',
+    '十二月',
   ];
   return `${d.getFullYear()} · ${months[d.getMonth()]} ${d.getDate()}日`;
 }
@@ -65,7 +74,7 @@ function useInView(ref: React.RefObject<HTMLElement | null>, rootMargin = '200px
           io.disconnect();
         }
       },
-      { rootMargin },
+      { rootMargin }
     );
     io.observe(el);
     return () => io.disconnect();
@@ -111,19 +120,9 @@ const TimelineImage = React.memo<TimelineImageProps>(({ image, onSelect }) => {
 
   const handleSelect = useCallback(() => onSelect(image), [onSelect, image]);
 
-  const handleKeyDown = useCallback(
-    (e: React.KeyboardEvent) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        onSelect(image);
-      }
-    },
-    [onSelect, image],
-  );
-
   const wrapStyle = useMemo(
     () => (ratio > 0 ? { aspectRatio: `${ratio}` } : { paddingBottom: '66%' }),
-    [ratio],
+    [ratio]
   );
 
   return (
@@ -132,13 +131,13 @@ const TimelineImage = React.memo<TimelineImageProps>(({ image, onSelect }) => {
       type="button"
       className={styles.timelineCard}
       onClick={handleSelect}
-      onKeyDown={handleKeyDown}
       ref={wrapRef}
       aria-label={`查看作品：${image.alt}`}
+      aria-haspopup="dialog"
     >
-      <Box className={styles.cardImgWrap} style={wrapStyle}>
+      <Box component="span" className={styles.cardImgWrap} style={wrapStyle}>
         {errored ? (
-          <Box className={styles.cardError}>
+          <Box component="span" className={styles.cardError}>
             <Typography variant="caption" color="textSecondary">
               加载失败
             </Typography>
@@ -160,23 +159,26 @@ const TimelineImage = React.memo<TimelineImageProps>(({ image, onSelect }) => {
             onError={handleError}
           />
         ) : null}
-        {!loaded && (
-          <Skeleton
-            variant="rectangular"
-            className={styles.cardSkeleton}
-            animation="wave"
-          />
+        {!loaded && !errored && (
+          <Skeleton variant="rectangular" className={styles.cardSkeleton} animation="wave" />
         )}
-        <Box className={styles.cardOverlay}>
-          <Typography className={styles.cardTitle}>{image.alt}</Typography>
-          {image.exif && (
-            <Typography className={styles.cardExif}>
-              {[image.exif.focalLength, image.exif.aperture, image.exif.shutterSpeed, image.exif.iso ? `ISO${image.exif.iso}` : '']
-                .filter(Boolean)
-                .join('  ')}
-            </Typography>
-          )}
-        </Box>
+      </Box>
+      <Box component="span" className={styles.cardCaption}>
+        <Typography component="span" className={styles.cardTitle}>
+          {image.alt}
+        </Typography>
+        {image.exif && (
+          <Typography component="span" className={styles.cardExif}>
+            {[
+              image.exif.focalLength,
+              image.exif.aperture,
+              image.exif.shutterSpeed,
+              image.exif.iso ? `ISO${image.exif.iso}` : '',
+            ]
+              .filter(Boolean)
+              .join('  ')}
+          </Typography>
+        )}
       </Box>
     </Box>
   );
@@ -187,10 +189,13 @@ const SKELETON_MB = { mb: 2 };
 const TimelineGallery: React.FC<TimelineGalleryProps> = ({ images, loading = false }) => {
   const [selectedIndex, setSelectedIndex] = useState(-1);
 
-  const handleSelect = useCallback((img: PhotoConfig) => {
-    const idx = images.findIndex(i => i.id === img.id);
-    setSelectedIndex(idx);
-  }, [images]);
+  const handleSelect = useCallback(
+    (img: PhotoConfig) => {
+      const idx = images.findIndex(i => i.id === img.id);
+      setSelectedIndex(idx);
+    },
+    [images]
+  );
   const handleClose = useCallback(() => setSelectedIndex(-1), []);
   const handleNavigate = useCallback((index: number) => setSelectedIndex(index), []);
 
@@ -222,33 +227,30 @@ const TimelineGallery: React.FC<TimelineGalleryProps> = ({ images, loading = fal
     <Box className={styles.timeline}>
       <Box className={styles.timelineLine} />
 
-      {groups.map((group, gi) => (
-        <ScrollReveal key={group.date} delay={gi * 80}>
-          <Box className={styles.group}>
-            <Box className={styles.groupHeader}>
-              <Box className={styles.dot} />
-              <Box className={styles.dateInfo}>
-                <Typography className={styles.dateLabel}>{group.label}</Typography>
-                <Typography className={styles.photoCount}>
-                  {group.photos.length} 张
-                </Typography>
-              </Box>
-            </Box>
-
-            <Box className={styles.photoRow}>
-              {group.photos.map(photo => (
-                <TimelineImage
-                  key={photo.id}
-                  image={photo}
-                  onSelect={handleSelect}
-                />
-              ))}
+      {groups.map(group => (
+        <Box key={group.date} className={styles.group}>
+          <Box className={styles.groupHeader}>
+            <Box className={styles.dot} />
+            <Box className={styles.dateInfo}>
+              <Typography className={styles.dateLabel}>{group.label}</Typography>
+              <Typography className={styles.photoCount}>{group.photos.length} 张</Typography>
             </Box>
           </Box>
-        </ScrollReveal>
+
+          <Box className={styles.photoRow}>
+            {group.photos.map(photo => (
+              <TimelineImage key={photo.id} image={photo} onSelect={handleSelect} />
+            ))}
+          </Box>
+        </Box>
       ))}
 
-      <PhotoLightbox images={images} currentIndex={selectedIndex} onNavigate={handleNavigate} onClose={handleClose} />
+      <PhotoLightbox
+        images={images}
+        currentIndex={selectedIndex}
+        onNavigate={handleNavigate}
+        onClose={handleClose}
+      />
     </Box>
   );
 };

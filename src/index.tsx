@@ -11,22 +11,19 @@ const theme = createTheme({
   palette: {
     mode: 'light',
     primary: {
-      main: '#31463b',
-      light: '#536b5e',
-      dark: '#1d2d25',
+      main: '#171717',
+      contrastText: '#fafafa',
     },
     secondary: {
-      main: '#9b7952',
-      light: '#c0a47d',
-      dark: '#6d5135',
+      main: '#636363',
     },
     background: {
-      default: '#f2efe7',
-      paper: '#fffdf8',
+      default: '#fcfcfc',
+      paper: '#ffffff',
     },
     text: {
-      primary: '#1d1c18',
-      secondary: '#625f57',
+      primary: '#0b0b0b',
+      secondary: '#636363',
     },
   },
   typography: {
@@ -53,7 +50,17 @@ const theme = createTheme({
     body2: { lineHeight: 1.65 },
   },
   shape: {
-    borderRadius: 16,
+    borderRadius: 12,
+  },
+  components: {
+    MuiButtonBase: {
+      defaultProps: { disableRipple: true },
+      styleOverrides: {
+        root: {
+          '&.Mui-focusVisible': { outline: '2px solid #636363', outlineOffset: '3px' },
+        },
+      },
+    },
   },
 });
 

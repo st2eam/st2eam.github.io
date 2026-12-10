@@ -13,8 +13,10 @@ import { useTheme } from '@mui/material/styles';
 import MenuIcon from '@mui/icons-material/Menu';
 import CloseIcon from '@mui/icons-material/Close';
 import { Link, NavLink, useLocation } from 'react-router-dom';
+import { LayoutGroup, motion, useReducedMotion } from 'motion/react';
 import { Drawer } from '@/components/motion/drawer';
 import { SharedLayoutBg } from '@/components/motion/shared-layout-bg';
+import { instant, layoutSpring } from '@/styles/motion';
 import styles from './index.module.less';
 
 const navItems = [
@@ -29,9 +31,11 @@ const Navbar: React.FC = () => {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
   const location = useLocation();
+  const reduce = useReducedMotion();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
+    onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
@@ -62,31 +66,42 @@ const Navbar: React.FC = () => {
               aria-label="打开菜单"
               aria-haspopup="dialog"
               aria-expanded={mobileOpen}
+              aria-controls={mobileOpen ? 'mobile-site-navigation' : undefined}
             >
               <MenuIcon />
             </IconButton>
           ) : (
             <Box component="nav" aria-label="主导航" className={styles.navLinks}>
-              <SharedLayoutBg
-                as="ul"
-                className={styles.navList}
-                inset={0}
-                pillClassName={styles.navPill}
-              >
-                {navItems.map(item => (
-                  <li key={item.path}>
-                    <Button
-                      component={NavLink}
-                      to={item.path}
-                      end
-                      className={styles.navLink}
-                      disableRipple
-                    >
-                      {item.name}
-                    </Button>
-                  </li>
-                ))}
-              </SharedLayoutBg>
+              <LayoutGroup id="site-navigation">
+                <SharedLayoutBg
+                  as="ul"
+                  className={styles.navList}
+                  inset={0}
+                  pillClassName={styles.navPill}
+                >
+                  {navItems.map(item => (
+                    <li key={item.path}>
+                      <Button
+                        component={NavLink}
+                        to={item.path}
+                        end
+                        className={styles.navLink}
+                        disableRipple
+                      >
+                        {location.pathname === item.path && (
+                          <motion.span
+                            aria-hidden="true"
+                            className={styles.navIndicator}
+                            layoutId="selected"
+                            transition={reduce ? instant : layoutSpring}
+                          />
+                        )}
+                        <span className={styles.navLabel}>{item.name}</span>
+                      </Button>
+                    </li>
+                  ))}
+                </SharedLayoutBg>
+              </LayoutGroup>
             </Box>
           )}
         </Toolbar>
@@ -109,7 +124,12 @@ const Navbar: React.FC = () => {
               <CloseIcon />
             </IconButton>
           </Box>
-          <List component="nav" aria-label="主导航" className={styles.drawerList}>
+          <List
+            component="nav"
+            id="mobile-site-navigation"
+            aria-label="主导航"
+            className={styles.drawerList}
+          >
             {navItems.map(item => (
               <ListItem
                 key={item.name}

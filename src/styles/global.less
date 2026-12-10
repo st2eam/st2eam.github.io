@@ -1,56 +1,4 @@
-// ═══════════════════════════════════════════
-// Design System — 东方山野诗集摄影作品集
-// ═══════════════════════════════════════════
-
-// Palette: warm paper, ink, pine and restrained copper
-@bg: #f2efe7;
-@bg-warm: #e8e1d4;
-@bg-hero: #111512;
-@surface: rgba(255, 253, 248, 0.82);
-@surface-solid: #fffdf8;
-@surface-hover: #faf7f0;
-
-@text: #1d1c18;
-@text-secondary: #625f57;
-@text-muted: #817d73;
-
-@accent: #9b7952;
-@accent-light: #c0a47d;
-@accent-dark: #6d5135;
-@pine: #31463b;
-
-@border: rgba(29, 28, 24, 0.14);
-@glass-border: rgba(29, 28, 24, 0.12);
-
-@shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.04);
-@shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.05);
-@shadow: 0 8px 32px rgba(0, 0, 0, 0.06);
-@shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.08);
-@shadow-glow: 0 8px 40px rgba(49, 70, 59, 0.12);
-
-@radius: 12px;
-@radius-sm: 8px;
-@radius-xs: 4px;
-@radius-full: 9999px;
-
-@font-display: 'Songti SC', 'STSong', 'Noto Serif CJK SC', SimSun, serif;
-@font-display-latin: 'Playfair Display', Georgia, serif;
-@font-body: 'DM Sans', 'PingFang SC', 'Microsoft YaHei', sans-serif;
-@font-mono: 'Space Mono', 'Consolas', monospace;
-
-@mobile: ~'(max-width: 768px)';
-@tablet: ~'(max-width: 1024px)';
-@desktop: ~'(min-width: 1025px)';
-
-@ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-@ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
-@ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
-@ease-in-out-cubic: cubic-bezier(0.65, 0, 0.35, 1);
-
-@dur-fast: 0.2s;
-@dur-base: 0.35s;
-@dur-slow: 0.6s;
-@dur-slower: 0.9s;
+@import './tokens.less';
 
 * {
   margin: 0;
@@ -95,85 +43,20 @@ body {
 a {
   color: @accent-dark;
   text-decoration: none;
-  transition: color 0.3s ease;
+  transition: color @duration-state @ease-out-expo;
   &:hover {
     color: @accent;
   }
 }
 
 :focus-visible {
-  outline: 2px solid @pine;
+  outline: 2px solid @text-secondary;
   outline-offset: 3px;
 }
 
 img {
   display: block;
   max-width: 100%;
-}
-
-// Glass mixin
-.glass() {
-  background: @surface;
-  backdrop-filter: blur(20px) saturate(1.4);
-  -webkit-backdrop-filter: blur(20px) saturate(1.4);
-  border: 1px solid @glass-border;
-}
-
-.glass-strong() {
-  background: rgba(255, 255, 255, 0.72);
-  backdrop-filter: blur(32px) saturate(1.6);
-  -webkit-backdrop-filter: blur(32px) saturate(1.6);
-  border: 1px solid rgba(255, 255, 255, 0.45);
-}
-
-// ── Animation utilities ──
-.shimmer-bg() {
-  background: linear-gradient(110deg, transparent 30%, fade(@accent, 18%) 50%, transparent 70%);
-  background-size: 200% 100%;
-  animation: shimmer 2.4s linear infinite;
-}
-
-@keyframes shimmer {
-  from {
-    background-position: 200% 0;
-  }
-  to {
-    background-position: -200% 0;
-  }
-}
-
-@keyframes pulse-ring {
-  0% {
-    transform: scale(0.8);
-    opacity: 0.7;
-  }
-  70% {
-    transform: scale(2);
-    opacity: 0;
-  }
-  100% {
-    transform: scale(2.2);
-    opacity: 0;
-  }
-}
-
-@keyframes float-y {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-6px);
-  }
-}
-
-@keyframes border-trail {
-  0% {
-    transform: rotate(0deg);
-  }
-  100% {
-    transform: rotate(360deg);
-  }
 }
 
 // Respect reduced motion

@@ -1,4 +1,4 @@
-@import '../../styles/global.less';
+@import '../../styles/tokens.less';
 .homePage {
   min-height: 100vh;
 }
@@ -63,7 +63,7 @@
   padding: 24px 0;
 }
 .heroTitle {
-  margin: 0 0 26px;
+  margin-bottom: 26px;
   color: @surface-solid;
   font-family: @font-display;
   font-size: clamp(3.5rem, 7vw, 6rem);
@@ -78,10 +78,10 @@
   font-style: normal;
 }
 .heroCta {
-  min-height: 50px;
+  min-height: 48px;
   padding: 12px 24px !important;
   border: 1px solid fade(@surface-solid, 65%) !important;
-  border-radius: 2px !important;
+  border-radius: @radius-full !important;
   color: @surface-solid !important;
   background: transparent !important;
   font-size: 14px !important;
@@ -89,8 +89,8 @@
   text-transform: none !important;
   letter-spacing: 0.08em;
   transition:
-    background-color 0.2s ease,
-    color 0.2s ease !important;
+    background-color @duration-state @ease-out-expo,
+    color @duration-state @ease-out-expo !important;
   &:hover {
     background: @surface-solid !important;
     color: @bg-hero !important;
@@ -121,7 +121,7 @@
   min-height: 44px;
   padding: 0;
   border: 0;
-  border-radius: 2px;
+  border-radius: @radius-sm;
   color: inherit;
   background: transparent;
   font: inherit;
@@ -151,10 +151,10 @@
 .quoteTooltip.quoteTooltip {
   max-width: min(340px, calc(100vw - 32px));
   padding: 16px 20px;
-  border-radius: 4px;
+  border-radius: @radius-sm;
   color: @text;
   background: @surface-solid;
-  box-shadow: 0 12px 32px fade(@bg-hero, 28%);
+  box-shadow: @shadow-overlay;
   font-family: @font-body;
   font-size: 13px;
   line-height: 1.85;
@@ -164,7 +164,7 @@
 }
 .quoteSource {
   margin: 0 0 8px;
-  color: @pine;
+  color: @primary;
   font-family: @font-display;
   font-size: 14px;
   font-weight: 600;
@@ -199,102 +199,133 @@
   outline-offset: 5px;
 }
 .galleryWrap {
-  padding: 92px 0 120px;
+  padding: 80px 0 96px;
+  scroll-margin-top: 72px;
   background: @bg;
+}
+.galleryLayout {
+  max-width: 1440px;
+  padding-inline: clamp(16px, 4vw, 56px) !important;
 }
 .galleryHeader {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
-  margin: 0 24px 34px;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 0 0 16px;
   border-bottom: 1px solid @border;
-  padding-bottom: 20px;
+  padding-bottom: 16px;
 }
 .galleryTitle {
-  margin: 0;
-  font-family: @font-display;
+  font-family: @font-body;
   font-size: clamp(2rem, 3vw, 3rem);
-  font-weight: 500;
+  font-weight: 600;
   color: @text;
 }
 .viewToggle {
-  border: 1px solid @border !important;
-  border-radius: 4px !important;
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  background: @surface-muted;
+  border-radius: @radius-full;
 }
 .toggleBtn {
-  color: @text-muted !important;
-  border: 0 !important;
-  min-width: 42px !important;
+  .press-feedback();
+  position: relative;
+  min-height: @target;
+  padding: 0 12px;
+  white-space: nowrap;
+  color: @text-muted;
+  font: 500 13px @font-body;
+  background: transparent;
+  border: 0;
+  border-radius: @radius-full;
+  cursor: pointer;
+
   &:hover {
-    color: @text !important;
-    background: fade(@text, 4%) !important;
+    color: @text;
   }
-  &.Mui-selected {
-    color: @pine !important;
-    background: fade(@pine, 10%) !important;
+  &[aria-pressed='true'] {
+    color: @surface-solid;
+  }
+}
+.viewIndicator {
+  position: absolute;
+  inset: 0;
+  background: @primary;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.viewLabel {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  svg {
+    width: 16px;
+    height: 16px;
   }
 }
 .filterSection {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
-  margin: 0 24px 34px;
+  gap: 16px;
+  margin: 0 0 24px;
 }
 .categoryRow {
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 8px;
   min-width: 0;
   overflow-x: auto;
-  padding: 2px 0 8px;
-  scrollbar-width: none;
-  &::-webkit-scrollbar {
-    display: none;
-  }
+  padding: 5px;
+  margin-inline: -5px;
+  scrollbar-width: thin;
 }
 .filterChip {
-  flex: 0 0 auto !important;
-  height: 32px !important;
-  border-radius: 3px !important;
-  background: transparent !important;
-  border: 1px solid @border !important;
-  color: @text-secondary !important;
-  font-size: 12px !important;
-  &:hover {
-    border-color: @accent !important;
-    color: @accent-dark !important;
+  &.filterChip {
+    .filter-chip();
   }
-}
-.chipActive {
-  background: @pine !important;
-  color: @surface-solid !important;
-  border-color: @pine !important;
 }
 .locationSelect {
-  min-width: 150px;
+  min-width: 160px;
   flex: 0 0 auto;
   & :global(.MuiOutlinedInput-root) {
-    border-radius: 3px;
+    border-radius: @radius;
     background: @surface-solid;
   }
+  & :global(.MuiOutlinedInput-notchedOutline) {
+    border-color: @border-control;
+  }
   & :global(.MuiSelect-select) {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    padding: 8px 12px;
+    min-height: 20px;
+    padding-block: 12px;
     font-size: 13px;
+  }
+}
+.locationMenu.locationMenu {
+  border-radius: @radius;
+  box-shadow: @shadow-overlay;
+  max-height: 320px;
+
+  li {
+    min-height: @target;
   }
 }
 .emptyState {
   text-align: center;
   padding: 80px 20px;
   color: @text-secondary;
-  border: 1px dashed @border;
-  margin: 0 24px;
+  border: 1px solid @border;
+  border-radius: @radius-lg;
+  background: @surface-muted;
 }
 .emptyState button {
+  .press-feedback();
+  min-height: @target;
+  border-radius: @radius-full;
   color: @accent-dark;
   margin-top: 12px;
   text-transform: none;
@@ -359,14 +390,10 @@
     font-size: 10px;
   }
   .galleryWrap {
-    padding: 60px 0 80px;
-  }
-  .galleryHeader {
-    margin: 0 16px 24px;
-    padding-bottom: 16px;
+    padding: 48px 0 64px;
+    scroll-margin-top: 60px;
   }
   .filterSection {
-    margin: 0 16px 24px;
     display: block;
   }
   .categoryRow {
@@ -374,8 +401,5 @@
   }
   .locationSelect {
     width: 100%;
-  }
-  .emptyState {
-    margin: 0 16px;
   }
 }

@@ -1,5 +1,7 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useLayoutEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
+import { motion, useReducedMotion } from 'motion/react';
+import { easeOut } from '@/styles/motion';
 import styles from './index.module.less';
 
 interface PageTransitionProps {
@@ -8,38 +10,26 @@ interface PageTransitionProps {
 
 const PageTransition: React.FC<PageTransitionProps> = ({ children }) => {
   const { pathname } = useLocation();
-  const [displayedChildren, setDisplayedChildren] = useState(children);
-  const [displayedPath, setDisplayedPath] = useState(pathname);
-  const [phase, setPhase] = useState<'in' | 'out'>('in');
-  const timerRef = useRef<number | null>(null);
-  const childrenRef = useRef(children);
-  childrenRef.current = children;
+  const reduce = useReducedMotion();
+  const previousPath = useRef(pathname);
+  const routeChanged = previousPath.current !== pathname;
 
-  if (pathname === displayedPath && children !== displayedChildren) {
-    setDisplayedChildren(children);
-  }
-
-  useEffect(() => {
-    if (pathname === displayedPath) return;
-
-    setPhase('out');
-    if (timerRef.current !== null) window.clearTimeout(timerRef.current);
-    timerRef.current = window.setTimeout(() => {
-      setDisplayedChildren(childrenRef.current);
-      setDisplayedPath(pathname);
-      setPhase('in');
-      window.scrollTo({ top: 0, behavior: 'auto' });
-    }, 220);
-
-    return () => {
-      if (timerRef.current !== null) window.clearTimeout(timerRef.current);
-    };
-  }, [pathname, displayedPath]);
+  useLayoutEffect(() => {
+    if (previousPath.current === pathname) return;
+    previousPath.current = pathname;
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [pathname]);
 
   return (
-    <div className={`${styles.transition} ${phase === 'in' ? styles.in : styles.out}`}>
-      {displayedChildren}
-    </div>
+    <motion.div
+      key={pathname}
+      className={styles.route}
+      initial={routeChanged && !reduce ? { opacity: 0.88 } : false}
+      animate={{ opacity: 1 }}
+      transition={{ duration: reduce ? 0 : 0.18, ease: easeOut }}
+    >
+      {children}
+    </motion.div>
   );
 };
 

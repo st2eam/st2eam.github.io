@@ -21,7 +21,7 @@ const routeFallback = (
       minHeight: '40vh',
     }}
   >
-    <CircularProgress size={32} sx={{ color: '#9b7952' }} />
+    <CircularProgress size={32} aria-label="正在加载页面" />
   </Box>
 );
 
